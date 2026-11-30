@@ -1,4 +1,4 @@
-﻿"use strict";
+"use strict";
 
 (() => {
   const storageKey = "esports-player-portfolios-v2";
@@ -167,6 +167,16 @@
     return year >= 1 && month >= 1 && month <= 12 && day >= 1 && day <= days[month - 1] ? year * 10000 + month * 100 + day : null;
   }
 
+  function dateToInput(value) {
+    const parts = /^(\d{2})\.(\d{2})\.(\d{4})$/.exec(value || "");
+    return parts ? `${parts[3]}-${parts[2]}-${parts[1]}` : "";
+  }
+
+  function dateFromInput(value) {
+    const parts = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+    return parts ? `${parts[3]}.${parts[2]}.${parts[1]}` : "";
+  }
+
   function validTeams(teams) {
     if (!Array.isArray(teams)) return false;
     const ids = new Set();
@@ -181,7 +191,7 @@
   }
 
   function teamFormValues() {
-    return { name: teamName.value, role: teamRole.value, startDate: teamStart.value, endDate: teamEnd.value };
+    return { name: teamName.value, role: teamRole.value, startDate: dateFromInput(teamStart.value), endDate: dateFromInput(teamEnd.value) };
   }
 
   function openTeam(team = null) {
@@ -189,8 +199,8 @@
     teamForm.reset();
     teamName.value = team?.name ?? "";
     teamRole.value = team?.role ?? "";
-    teamStart.value = team?.startDate ?? "";
-    teamEnd.value = team?.endDate ?? "";
+    teamStart.value = dateToInput(team?.startDate);
+    teamEnd.value = dateToInput(team?.endDate);
     teamError.textContent = "";
     for (const input of [teamName, teamRole, teamStart, teamEnd]) input.removeAttribute("aria-invalid");
     document.getElementById("team-dialog-title").textContent = team ? "Редактировать команду" : "Добавить команду";
@@ -254,7 +264,7 @@
     teamError.textContent = "";
     for (const input of [teamName, teamRole, teamStart, teamEnd]) input.removeAttribute("aria-invalid");
     const entry = { id: editingTeamId ?? crypto.randomUUID(), ...teamFormValues(),
-      startDate: teamStart.value.trim(), endDate: teamEnd.value.trim() };
+      startDate: dateFromInput(teamStart.value), endDate: dateFromInput(teamEnd.value) };
     const fail = (input, text) => {
       input.setAttribute("aria-invalid", "true");
       teamError.textContent = text;
@@ -299,7 +309,7 @@
   }
 
   function achievementFormValues() {
-    return { title: achievementName.value, place: achievementPlace.value, date: achievementDate.value };
+    return { title: achievementName.value, place: achievementPlace.value, date: dateFromInput(achievementDate.value) };
   }
 
   function openAchievement(card = null) {
@@ -307,7 +317,7 @@
     achievementForm.reset();
     achievementName.value = card?.title ?? "";
     achievementPlace.value = card?.place ?? "";
-    achievementDate.value = card?.date ?? "";
+    achievementDate.value = dateToInput(card?.date);
     achievementError.textContent = "";
     for (const input of [achievementName, achievementPlace, achievementDate]) input.removeAttribute("aria-invalid");
     document.getElementById("achievement-dialog-title").textContent = card ? "Редактировать достижение" : "Добавить достижение";
@@ -370,7 +380,7 @@
     event.preventDefault();
     achievementError.textContent = "";
     for (const input of [achievementName, achievementPlace, achievementDate]) input.removeAttribute("aria-invalid");
-    const entry = { id: editingAchievementId ?? crypto.randomUUID(), ...achievementFormValues(), date: achievementDate.value.trim() };
+    const entry = { id: editingAchievementId ?? crypto.randomUUID(), ...achievementFormValues(), date: dateFromInput(achievementDate.value) };
     const fail = (input, text) => {
       input.setAttribute("aria-invalid", "true");
       achievementError.textContent = text;

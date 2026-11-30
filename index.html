@@ -21,7 +21,7 @@
           <h1 id="portfolio-title" tabindex="-1"></h1>
         </div>
       </div>
-      <img class="portfolio-brand" src="logo.png" alt="ASDS Games" width="1774" height="887">
+      <img class="portfolio-brand" src="images/logo.png" alt="ASDS Games" width="1774" height="887">
       <button id="edit-button" type="button">Редактировать</button>
     </section>
     <section class="portfolio-controls" aria-label="Выбор портфолио и роли">
@@ -44,7 +44,7 @@
     </section>
     <section id="editor" aria-labelledby="editor-title">
       <p class="eyebrow">ВАША ИГРА. ВАШ ОПЫТ.</p>
-      <h1 id="editor-title">Расскажите о себе</h1>
+      <h2 id="editor-title">Расскажите о себе</h2>
       <p class="intro">Соберите дисциплину, результаты и контакты в одном портфолио.</p>
       <form id="player-form" novalidate>
         <fieldset class="appearance-controls">
@@ -167,8 +167,8 @@
       <form id="team-form" novalidate>
         <label>Название команды <span class="hint">(обязательно)</span><input id="team-name" required aria-describedby="team-error"></label>
         <label>Роль <span class="hint">(по желанию)</span><input id="team-role" aria-describedby="team-error"></label>
-        <label>Дата начала <span class="hint">(обязательно)</span><input id="team-start" placeholder="ДД.ММ.ГГГГ" maxlength="10" required aria-describedby="team-date-hint team-error"></label>
-        <label>Дата окончания <span class="hint">(по желанию)</span><input id="team-end" placeholder="ДД.ММ.ГГГГ" maxlength="10" aria-describedby="team-date-hint team-error"></label>
+        <label>Дата начала <span class="hint">(обязательно)</span><input id="team-start" type="date" required aria-describedby="team-date-hint team-error"></label>
+        <label>Дата окончания <span class="hint">(по желанию)</span><input id="team-end" type="date" aria-describedby="team-date-hint team-error"></label>
         <p id="team-date-hint" class="hint">Даты — ДД.ММ.ГГГГ. Без даты окончания — «По настоящее время».</p>
         <p id="team-error" class="error" role="alert"></p>
         <div class="dialog-actions">
@@ -190,7 +190,7 @@
       <form id="achievement-form" novalidate>
         <label>Название турнира<input id="achievement-name" required aria-describedby="achievement-hint achievement-error"></label>
         <label>Занятое место<input id="achievement-place" placeholder="Например, 1 или 3–4" required aria-describedby="achievement-hint achievement-error"></label>
-        <label>Дата<input id="achievement-date" placeholder="ДД.ММ.ГГГГ" maxlength="10" required aria-describedby="achievement-hint achievement-error"></label>
+        <label>Дата<input id="achievement-date" type="date" required aria-describedby="achievement-hint achievement-error"></label>
         <p id="achievement-hint" class="hint">Все три поля обязательны. Дата — ДД.ММ.ГГГГ.</p>
         <p id="achievement-error" class="error" role="alert"></p>
         <div class="dialog-actions">
