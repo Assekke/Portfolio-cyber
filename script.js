@@ -126,6 +126,7 @@
     const game = discipline.value.trim();
     const useList = !game || /^(?:dota|дота)\s*2$/i.test(game);
     const control = document.createElement(useList ? "select" : "input");
+    control.className = "min-h-[44px] w-full min-w-0 rounded-m3-medium border border-control-outline bg-input px-[12px] py-[10px] text-on-surface";
     control.id = "role";
     control.name = "role";
     if (useList) {

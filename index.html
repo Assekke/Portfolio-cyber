@@ -19,6 +19,8 @@
       --color-on-error: #ffffff;
       --color-accent-ink: var(--accent-ink);
       --color-muted: var(--muted);
+      --color-input: var(--input-bg);
+      --color-control-outline: var(--control-border);
       --font-body: Consolas, "Courier New", monospace;
       --text-display: 3.25rem;
       --text-headline: 2rem;
@@ -56,8 +58,8 @@
       <button id="edit-button" type="button">Редактировать</button>
     </section>
     <section class="portfolio-controls" aria-label="Выбор портфолио и роли">
-      <label for="portfolio-select">Игровое портфолио<select id="portfolio-select"><option value="">Пока нет сохранённых портфолио</option></select></label>
-      <label for="role-filter">Позиция Dota 2<select id="role-filter">
+      <label class="flex min-w-0 flex-col gap-[6px] text-[14px] font-semibold" for="portfolio-select">Игровое портфолио<select class="min-h-[44px] w-full min-w-0 rounded-m3-medium border border-control-outline bg-input px-[12px] py-[10px] text-on-surface" id="portfolio-select"><option value="">Пока нет сохранённых портфолио</option></select></label>
+      <label class="flex min-w-0 flex-col gap-[6px] text-[14px] font-semibold" for="role-filter">Позиция Dota 2<select class="min-h-[44px] w-full min-w-0 rounded-m3-medium border border-control-outline bg-input px-[12px] py-[10px] text-on-surface" id="role-filter">
         <option value="">Все роли</option>
         <option value="Кэрри">Кэрри — позиция 1</option>
         <option value="Мидер">Мидер — позиция 2</option>
@@ -77,12 +79,12 @@
       <p class="eyebrow">ВАША ИГРА. ВАШ ОПЫТ.</p>
       <h2 id="editor-title">Расскажите о себе</h2>
       <p class="intro">Соберите дисциплину, результаты и контакты в одном портфолио.</p>
-      <form id="player-form" novalidate>
+      <form class="rounded-m3-extra-large border border-outline bg-surface-container p-[20px] max-[600px]:p-[16px]" id="player-form" novalidate>
         <fieldset class="appearance-controls">
           <legend>Оформление</legend>
           <div class="appearance-grid">
-            <label>Основной цвет<input id="accent-color" type="color" value="#ff4500" aria-describedby="appearance-hint"></label>
-            <label>Тема<select id="theme" aria-describedby="appearance-hint"><option value="dark">Тёмная</option><option value="light">Светлая</option></select></label>
+            <label class="flex min-w-0 flex-col gap-[6px] text-[14px] font-semibold">Основной цвет<input class="min-h-[44px] w-full min-w-0 rounded-m3-medium border border-control-outline bg-input px-[12px] py-[10px] text-on-surface" id="accent-color" type="color" value="#ff4500" aria-describedby="appearance-hint"></label>
+            <label class="flex min-w-0 flex-col gap-[6px] text-[14px] font-semibold">Тема<select class="min-h-[44px] w-full min-w-0 rounded-m3-medium border border-control-outline bg-input px-[12px] py-[10px] text-on-surface" id="theme" aria-describedby="appearance-hint"><option value="dark">Тёмная</option><option value="light">Светлая</option></select></label>
           </div>
           <p id="appearance-hint" class="hint">Оформление видно сразу. Для сохранения нажмите «Сохранить».</p>
         </fieldset>
@@ -93,7 +95,7 @@
             <span id="avatar-placeholder" class="avatar-placeholder">Нет аватара</span>
           </div>
           <div class="avatar-settings">
-            <label for="avatar-file">Загрузить или заменить аватар<input id="avatar-file" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="avatar-hint avatar-error"></label>
+            <label class="flex min-w-0 flex-col gap-[6px] text-[14px] font-semibold" for="avatar-file">Загрузить или заменить аватар<input class="min-h-[44px] w-full min-w-0 rounded-m3-medium border border-control-outline bg-input px-[12px] py-[10px] text-on-surface" id="avatar-file" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="avatar-hint avatar-error"></label>
             <p id="avatar-hint" class="hint">JPEG, PNG или WebP до 2 МБ. После выбора нажмите «Сохранить».</p>
             <button id="remove-avatar" class="secondary" type="button" disabled>Удалить аватар</button>
             <p id="avatar-progress" class="hint" role="status"></p>
@@ -101,10 +103,10 @@
           </div>
         </fieldset>
         <div class="form-grid">
-          <label><span>Никнейм <span class="hint">(обязательно)</span></span><input id="nickname" name="nickname" autocomplete="nickname" required aria-describedby="nickname-error"><span id="nickname-error" class="error" hidden>Введите никнейм.</span></label>
-          <label>Игровая дисциплина<input id="discipline" name="discipline" placeholder="Например, Dota 2"></label>
-          <label id="dotabuff-field" class="full-width">Ссылка на Dotabuff <span class="hint">(по желанию)</span><input id="dotabuff" type="url" placeholder="https://www.dotabuff.com/players/..." aria-describedby="dotabuff-error"><span id="dotabuff-error" class="error" role="alert" hidden>Введите ссылку HTTPS на сайт dotabuff.com.</span></label>
-          <label class="full-width">Роль<select id="role" name="role">
+          <label class="flex min-w-0 flex-col gap-[6px] text-[14px] font-semibold"><span>Никнейм <span class="hint">(обязательно)</span></span><input class="min-h-[44px] w-full min-w-0 rounded-m3-medium border border-control-outline bg-input px-[12px] py-[10px] text-on-surface" id="nickname" name="nickname" autocomplete="nickname" required aria-describedby="nickname-error"><span id="nickname-error" class="error" hidden>Введите никнейм.</span></label>
+          <label class="flex min-w-0 flex-col gap-[6px] text-[14px] font-semibold">Игровая дисциплина<input class="min-h-[44px] w-full min-w-0 rounded-m3-medium border border-control-outline bg-input px-[12px] py-[10px] text-on-surface" id="discipline" name="discipline" placeholder="Например, Dota 2"></label>
+          <label id="dotabuff-field" class="flex min-w-0 flex-col gap-[6px] text-[14px] font-semibold full-width">Ссылка на Dotabuff <span class="hint">(по желанию)</span><input class="min-h-[44px] w-full min-w-0 rounded-m3-medium border border-control-outline bg-input px-[12px] py-[10px] text-on-surface" id="dotabuff" type="url" placeholder="https://www.dotabuff.com/players/..." aria-describedby="dotabuff-error"><span id="dotabuff-error" class="error" role="alert" hidden>Введите ссылку HTTPS на сайт dotabuff.com.</span></label>
+          <label class="flex min-w-0 flex-col gap-[6px] text-[14px] font-semibold full-width">Роль<select class="min-h-[44px] w-full min-w-0 rounded-m3-medium border border-control-outline bg-input px-[12px] py-[10px] text-on-surface" id="role" name="role">
             <option value="">Не указана</option>
             <option value="Кэрри">Кэрри — позиция 1</option>
             <option value="Мидер">Мидер — позиция 2</option>
@@ -115,15 +117,15 @@
           <fieldset id="additional-roles" class="additional-roles full-width">
             <legend>Дополнительные роли</legend>
             <p class="hint">Выберите позиции, на которых вы также можете играть.</p>
-            <label><input type="checkbox" value="Кэрри"> Кэрри — позиция 1</label>
-            <label><input type="checkbox" value="Мидер"> Мидер — позиция 2</label>
-            <label><input type="checkbox" value="Оффлейнер"> Оффлейнер — позиция 3</label>
-            <label><input type="checkbox" value="Саппорт"> Саппорт — позиция 4</label>
-            <label><input type="checkbox" value="Полная поддержка"> Полная поддержка — позиция 5</label>
+            <label class="flex min-w-0 flex-col gap-[6px] text-[14px] font-semibold"><input class="min-h-[44px] w-full min-w-0 rounded-m3-medium border border-control-outline bg-input px-[12px] py-[10px] text-on-surface" type="checkbox" value="Кэрри"> Кэрри — позиция 1</label>
+            <label class="flex min-w-0 flex-col gap-[6px] text-[14px] font-semibold"><input class="min-h-[44px] w-full min-w-0 rounded-m3-medium border border-control-outline bg-input px-[12px] py-[10px] text-on-surface" type="checkbox" value="Мидер"> Мидер — позиция 2</label>
+            <label class="flex min-w-0 flex-col gap-[6px] text-[14px] font-semibold"><input class="min-h-[44px] w-full min-w-0 rounded-m3-medium border border-control-outline bg-input px-[12px] py-[10px] text-on-surface" type="checkbox" value="Оффлейнер"> Оффлейнер — позиция 3</label>
+            <label class="flex min-w-0 flex-col gap-[6px] text-[14px] font-semibold"><input class="min-h-[44px] w-full min-w-0 rounded-m3-medium border border-control-outline bg-input px-[12px] py-[10px] text-on-surface" type="checkbox" value="Саппорт"> Саппорт — позиция 4</label>
+            <label class="flex min-w-0 flex-col gap-[6px] text-[14px] font-semibold"><input class="min-h-[44px] w-full min-w-0 rounded-m3-medium border border-control-outline bg-input px-[12px] py-[10px] text-on-surface" type="checkbox" value="Полная поддержка"> Полная поддержка — позиция 5</label>
           </fieldset>
-          <label>Статистика<textarea id="statistics" name="statistics" rows="4" placeholder="Ваши игровые показатели"></textarea></label>
-          <label>Достижения — свободный текст<textarea id="achievements" name="achievements" rows="4" placeholder="Турниры, места и награды" aria-describedby="date-hint"></textarea></label>
-          <label class="full-width">Контакты<textarea id="contacts" name="contacts" rows="3" placeholder="Почта, никнейм или ссылка для связи"></textarea></label>
+          <label class="flex min-w-0 flex-col gap-[6px] text-[14px] font-semibold">Статистика<textarea class="min-h-[44px] w-full min-w-0 rounded-m3-medium border border-control-outline bg-input px-[12px] py-[10px] text-on-surface" id="statistics" name="statistics" rows="4" placeholder="Ваши игровые показатели"></textarea></label>
+          <label class="flex min-w-0 flex-col gap-[6px] text-[14px] font-semibold">Достижения — свободный текст<textarea class="min-h-[44px] w-full min-w-0 rounded-m3-medium border border-control-outline bg-input px-[12px] py-[10px] text-on-surface" id="achievements" name="achievements" rows="4" placeholder="Турниры, места и награды" aria-describedby="date-hint"></textarea></label>
+          <label class="flex min-w-0 flex-col gap-[6px] text-[14px] font-semibold full-width">Контакты<textarea class="min-h-[44px] w-full min-w-0 rounded-m3-medium border border-control-outline bg-input px-[12px] py-[10px] text-on-surface" id="contacts" name="contacts" rows="3" placeholder="Почта, никнейм или ссылка для связи"></textarea></label>
         </div>
         <p id="date-hint" class="hint">Остальные поля — по желанию. Даты указывайте в формате ДД.ММ.ГГГГ.</p>
         <section class="teams-section" aria-labelledby="teams-title">
@@ -183,9 +185,9 @@
     </dialog>
     <dialog id="create-dialog" aria-labelledby="create-title">
       <h2 id="create-title">Новое портфолио</h2>
-      <form id="create-form" novalidate>
-        <label>Название игры<input id="new-discipline" required aria-describedby="create-error"></label>
-        <label>Никнейм<input id="new-nickname" autocomplete="nickname" required aria-describedby="create-error"></label>
+      <form class="rounded-m3-extra-large border border-outline bg-surface-container p-[20px] max-[600px]:p-[16px]" id="create-form" novalidate>
+        <label class="flex min-w-0 flex-col gap-[6px] text-[14px] font-semibold">Название игры<input class="min-h-[44px] w-full min-w-0 rounded-m3-medium border border-control-outline bg-input px-[12px] py-[10px] text-on-surface" id="new-discipline" required aria-describedby="create-error"></label>
+        <label class="flex min-w-0 flex-col gap-[6px] text-[14px] font-semibold">Никнейм<input class="min-h-[44px] w-full min-w-0 rounded-m3-medium border border-control-outline bg-input px-[12px] py-[10px] text-on-surface" id="new-nickname" autocomplete="nickname" required aria-describedby="create-error"></label>
         <p id="create-error" class="error" role="alert"></p>
         <div class="dialog-actions">
           <button type="submit">Создать</button>
@@ -195,11 +197,11 @@
     </dialog>
     <dialog id="team-dialog" aria-labelledby="team-dialog-title">
       <h2 id="team-dialog-title">Добавить команду</h2>
-      <form id="team-form" novalidate>
-        <label>Название команды <span class="hint">(обязательно)</span><input id="team-name" required aria-describedby="team-error"></label>
-        <label>Роль <span class="hint">(по желанию)</span><input id="team-role" aria-describedby="team-error"></label>
-        <label>Дата начала <span class="hint">(обязательно)</span><input id="team-start" type="date" required aria-describedby="team-date-hint team-error"></label>
-        <label>Дата окончания <span class="hint">(по желанию)</span><input id="team-end" type="date" aria-describedby="team-date-hint team-error"></label>
+      <form class="rounded-m3-extra-large border border-outline bg-surface-container p-[20px] max-[600px]:p-[16px]" id="team-form" novalidate>
+        <label class="flex min-w-0 flex-col gap-[6px] text-[14px] font-semibold">Название команды <span class="hint">(обязательно)</span><input class="min-h-[44px] w-full min-w-0 rounded-m3-medium border border-control-outline bg-input px-[12px] py-[10px] text-on-surface" id="team-name" required aria-describedby="team-error"></label>
+        <label class="flex min-w-0 flex-col gap-[6px] text-[14px] font-semibold">Роль <span class="hint">(по желанию)</span><input class="min-h-[44px] w-full min-w-0 rounded-m3-medium border border-control-outline bg-input px-[12px] py-[10px] text-on-surface" id="team-role" aria-describedby="team-error"></label>
+        <label class="flex min-w-0 flex-col gap-[6px] text-[14px] font-semibold">Дата начала <span class="hint">(обязательно)</span><input class="min-h-[44px] w-full min-w-0 rounded-m3-medium border border-control-outline bg-input px-[12px] py-[10px] text-on-surface" id="team-start" type="date" required aria-describedby="team-date-hint team-error"></label>
+        <label class="flex min-w-0 flex-col gap-[6px] text-[14px] font-semibold">Дата окончания <span class="hint">(по желанию)</span><input class="min-h-[44px] w-full min-w-0 rounded-m3-medium border border-control-outline bg-input px-[12px] py-[10px] text-on-surface" id="team-end" type="date" aria-describedby="team-date-hint team-error"></label>
         <p id="team-date-hint" class="hint">Даты — ДД.ММ.ГГГГ. Без даты окончания — «По настоящее время».</p>
         <p id="team-error" class="error" role="alert"></p>
         <div class="dialog-actions">
@@ -218,10 +220,10 @@
     </dialog>
     <dialog id="achievement-dialog" aria-labelledby="achievement-dialog-title">
       <h2 id="achievement-dialog-title">Добавить достижение</h2>
-      <form id="achievement-form" novalidate>
-        <label>Название турнира<input id="achievement-name" required aria-describedby="achievement-hint achievement-error"></label>
-        <label>Занятое место<input id="achievement-place" placeholder="Например, 1 или 3–4" required aria-describedby="achievement-hint achievement-error"></label>
-        <label>Дата<input id="achievement-date" type="date" required aria-describedby="achievement-hint achievement-error"></label>
+      <form class="rounded-m3-extra-large border border-outline bg-surface-container p-[20px] max-[600px]:p-[16px]" id="achievement-form" novalidate>
+        <label class="flex min-w-0 flex-col gap-[6px] text-[14px] font-semibold">Название турнира<input class="min-h-[44px] w-full min-w-0 rounded-m3-medium border border-control-outline bg-input px-[12px] py-[10px] text-on-surface" id="achievement-name" required aria-describedby="achievement-hint achievement-error"></label>
+        <label class="flex min-w-0 flex-col gap-[6px] text-[14px] font-semibold">Занятое место<input class="min-h-[44px] w-full min-w-0 rounded-m3-medium border border-control-outline bg-input px-[12px] py-[10px] text-on-surface" id="achievement-place" placeholder="Например, 1 или 3–4" required aria-describedby="achievement-hint achievement-error"></label>
+        <label class="flex min-w-0 flex-col gap-[6px] text-[14px] font-semibold">Дата<input class="min-h-[44px] w-full min-w-0 rounded-m3-medium border border-control-outline bg-input px-[12px] py-[10px] text-on-surface" id="achievement-date" type="date" required aria-describedby="achievement-hint achievement-error"></label>
         <p id="achievement-hint" class="hint">Все три поля обязательны. Дата — ДД.ММ.ГГГГ.</p>
         <p id="achievement-error" class="error" role="alert"></p>
         <div class="dialog-actions">
