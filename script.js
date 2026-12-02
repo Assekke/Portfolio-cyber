@@ -67,6 +67,7 @@
   let storedSnapshot = null;
   let legacySnapshot = null;
   let baseline = "";
+  let newDraft = null;
   let pendingAction = null;
   let draftAvatar = "";
   let avatarRequest = 0;
@@ -92,7 +93,7 @@
       achievementCards: draftAchievementCards.map((card) => ({ ...card })),
       additionalRoles: roleCheckboxes.filter((input) => input.checked).map((input) => input.value),
       dotabuff: dotabuffField.hidden && !validDotabuff(dotabuff.value.trim())
-        ? (state.portfolios.find((player) => player.id === state.activeId)?.dotabuff ?? "") : dotabuff.value.trim() };
+        ? ((newDraft ?? state.portfolios.find((player) => player.id === state.activeId))?.dotabuff ?? "") : dotabuff.value.trim() };
   }
 
   function validDotabuff(value) {
@@ -449,7 +450,7 @@
   theme.addEventListener("change", applyAppearance);
 
   function isDirty() {
-    return !editor.hidden && JSON.stringify(readForm()) !== baseline;
+    return !editor.hidden && (Boolean(newDraft) || JSON.stringify(readForm()) !== baseline);
   }
 
   function makePlayer(values) {
@@ -565,6 +566,7 @@
       localStorage.setItem(storageKey, serialized);
       storedSnapshot = serialized;
       state = next;
+      if (newDraft && next.portfolios.some((player) => player.id === newDraft.id)) newDraft = null;
       return true;
     } catch {
       return fail(writeError);
@@ -661,11 +663,11 @@
     avatarFile.removeAttribute("aria-invalid");
     avatarError.textContent = "";
     avatarProgress.textContent = "";
-    const player = state.portfolios.find((item) => item.id === state.activeId);
+    const player = newDraft ?? state.portfolios.find((item) => item.id === state.activeId);
     portfolioSummary.hidden = !player;
     editButton.hidden = edit || !player;
     if (player && edit) renderPortfolio(player);
-    exportButton.disabled = !player;
+    exportButton.disabled = !player || Boolean(newDraft);
     draftAchievementCards = (player?.achievementCards ?? []).map((card) => ({ ...card }));
     achievementsFeedback.textContent = "";
     renderAchievementCards(draftAchievementCards, true);
@@ -771,6 +773,11 @@
 
   function withDraft() {
     const next = { ...state, portfolios: state.portfolios.map((player) => ({ ...player })) };
+    if (newDraft) {
+      next.portfolios.push({ ...newDraft, ...readForm() });
+      next.activeId = newDraft.id;
+      return next;
+    }
     const current = next.portfolios.find((player) => player.id === next.activeId);
     if (current) Object.assign(current, readForm());
     else {
@@ -785,6 +792,7 @@
     if (saveDraft && !validateForm()) return;
     if (action.type === "view") {
       if (saveDraft && !persist(withDraft())) return;
+      if (!saveDraft) newDraft = null;
       loadActive(false, true);
       message("");
       return;
@@ -794,6 +802,10 @@
         if (!persist(withDraft())) return;
         loadActive(true);
         message("Портфолио сохранено в этом браузере.");
+      }
+      if (!saveDraft && newDraft) {
+        newDraft = null;
+        loadActive(true);
       }
       createForm.reset();
       createError.textContent = "";
@@ -806,6 +818,7 @@
     const next = saveDraft ? withDraft() : { ...state };
     next.activeId = action.id;
     if (!persist(next)) return;
+    if (!saveDraft) newDraft = null;
     loadActive(false, true);
     message("");
   }
@@ -879,7 +892,7 @@
   select.addEventListener("change", () => {
     const id = select.value;
     select.value = state.activeId ?? "";
-    if (id !== state.activeId) requestAction({ type: "switch", id });
+    if (newDraft || id !== state.activeId) requestAction({ type: "switch", id });
   });
   document.getElementById("new-button").addEventListener("click", () => requestAction({ type: "new" }));
   document.getElementById("cancel-transition").addEventListener("click", () => {
@@ -908,14 +921,10 @@
         return;
       }
     }
-    const next = { ...state, portfolios: [...state.portfolios] };
-    const player = makePlayer({ nickname: newNickname.value, discipline: newDiscipline.value });
-    next.portfolios.push(player);
-    next.activeId = player.id;
-    if (!persist(next, createError)) return;
+    newDraft = makePlayer({ nickname: newNickname.value, discipline: newDiscipline.value });
     createDialog.close();
     loadActive(true, true);
-    message("Портфолио создано и сохранено. Заполните остальные поля по желанию.");
+    message("Портфолио создано. Нажмите «Сохранить», чтобы сохранить его в этом браузере.");
   });
 
   document.getElementById("cancel-create").addEventListener("click", () => createDialog.close());
