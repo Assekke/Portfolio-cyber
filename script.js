@@ -31,9 +31,8 @@
   const createError = document.getElementById("create-error");
   const newDiscipline = document.getElementById("new-discipline");
   const newNickname = document.getElementById("new-nickname");
-  const accentColor = document.getElementById("accent-color");
   const theme = document.getElementById("theme");
-  const defaultAccent = "#ff4500";
+  const defaultAccent = "#fa8072";
   const exportButton = document.getElementById("export-pdf");
   const exportDialog = document.getElementById("export-dialog");
   const teamDialog = document.getElementById("team-dialog");
@@ -90,7 +89,7 @@
 
   function readForm() {
     return { ...Object.fromEntries(fields.map((field) => [field, document.getElementById(field).value])), avatar: draftAvatar,
-      accentColor: accentColor.value, theme: (newDraft ?? state.portfolios.find((player) => player.id === state.activeId))?.theme ?? "dark", teams: draftTeams.map((team) => ({ ...team })),
+      accentColor: (newDraft ?? state.portfolios.find((player) => player.id === state.activeId))?.accentColor ?? defaultAccent, theme: (newDraft ?? state.portfolios.find((player) => player.id === state.activeId))?.theme ?? "dark", teams: draftTeams.map((team) => ({ ...team })),
       achievementCards: draftAchievementCards.map((card) => ({ ...card })),
       additionalRoles: roleCheckboxes.filter((input) => input.checked).map((input) => input.value),
       dotabuff: dotabuffField.hidden && !validDotabuff(dotabuff.value.trim())
@@ -155,9 +154,12 @@
     updateAdditionalRoles();
   }
 
-  discipline.addEventListener("input", () => updateRoleField());
+  discipline.addEventListener("input", () => { updateRoleField(); applyAppearance(); });
+  form.addEventListener("input", (event) => {
+    if (event.target.id === "role") applyAppearance();
+  });
   form.addEventListener("change", (event) => {
-    if (event.target.id === "role") updateAdditionalRoles();
+    if (event.target.id === "role") { updateAdditionalRoles(); applyAppearance(); }
   });
 
   function dateValue(value) {
@@ -434,20 +436,24 @@
     return target === 0 ? "#000000" : "#ffffff";
   }
 
+  function roleAccent(game, role) {
+    const index = isDota(game) ? dotaRoles.indexOf(role) : -1;
+    return roleColors[index] ?? defaultAccent;
+  }
+
   function applyAppearance() {
     const root = document.documentElement;
+    const color = roleAccent(discipline.value, document.getElementById("role").value);
     root.dataset.theme = theme.checked ? "light" : "dark";
-    root.style.setProperty("--accent", accentColor.value);
-    const accentLuminance = luminance(accentColor.value);
+    root.style.setProperty("--accent", color);
+    const accentLuminance = luminance(color);
     root.style.setProperty("--on-accent", (accentLuminance + .05) / .05 >= 1.05 / (accentLuminance + .05) ? "#000000" : "#ffffff");
     const styles = getComputedStyle(root);
     const backgrounds = ["--page-bg", "--surface", "--input-bg", "--hover-bg"].map((name) => luminance(styles.getPropertyValue(name).trim()));
     // Preserve the selected button color; adjust text and focus accents for contrast.
-    root.style.setProperty("--accent-ink", readableAccent(accentColor.value, backgrounds, theme.checked ? 0 : 255));
+    root.style.setProperty("--accent-ink", readableAccent(color, backgrounds, theme.checked ? 0 : 255));
   }
 
-  accentColor.addEventListener("input", applyAppearance);
-  accentColor.addEventListener("change", applyAppearance);
   theme.addEventListener("change", () => {
     applyAppearance();
     try {
@@ -682,8 +688,6 @@
     draftTeams = (player?.teams ?? []).map((team) => ({ ...team }));
     teamsFeedback.textContent = "";
     renderTeams(draftTeams, true);
-    accentColor.value = player?.accentColor ?? defaultAccent;
-    applyAppearance();
     draftAvatar = player?.avatar ?? "";
     refreshAvatar();
     discipline.value = player?.discipline ?? "";
@@ -693,6 +697,7 @@
     for (const input of roleCheckboxes) input.checked = (player?.additionalRoles ?? []).includes(input.value);
     updateRoleField(player?.role ?? "");
     for (const field of fields) document.getElementById(field).value = player ? player[field] : "";
+    applyAppearance();
     baseline = JSON.stringify(readForm());
     nickname.removeAttribute("aria-invalid");
     nicknameError.hidden = true;
@@ -733,7 +738,7 @@
     document.documentElement.dataset.printReady = String(Boolean(player));
     if (!player) return;
     renderPortfolio(player);
-    document.documentElement.style.setProperty("--print-accent-ink", readableAccent(player.accentColor ?? defaultAccent, [1], 0));
+    document.documentElement.style.setProperty("--print-accent-ink", readableAccent(roleAccent(player.discipline, player.role), [1], 0));
   }
 
   async function printSaved() {

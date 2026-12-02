@@ -5,7 +5,7 @@
   background: var(--page-bg);
   line-height: 1.5;
   --muted: #a6b2b8;
-  --accent: #ff4500;
+  --accent: #fa8072;
   --accent-ink: #ff8563;
   --on-accent: #000000;
   --page-bg: #1a1110;
@@ -86,10 +86,6 @@ select option { background: var(--input-bg); color: var(--text); }
 #role-search-results button { background: var(--role-background, rgb(255 70 70 / 12%)); border-color: var(--role-color, rgb(225 90 90 / 55%)); color: var(--panel-text); }
 #role-search-results button { max-width: 100%; overflow-wrap: anywhere; }
 #role-search-results button[aria-current="true"] { border: 2px solid var(--role-color, rgb(225 90 90 / 80%)); }
-.appearance-controls { min-width: 0; margin: 0 0 20px; padding: 0 0 16px; border: 0; border-bottom: 1px solid var(--line); }
-.appearance-controls legend { padding: 0 0 16px; font-size: 14px; font-weight: 600; }
-.appearance-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-input[type="color"] { height: 48px; padding: 6px; cursor: pointer; }
 .avatar-controls { display: flex; align-items: flex-start; gap: 16px; min-width: 0; margin: 0 0 20px; padding: 16px 0; border: 0; border-bottom: 1px solid var(--line); }
 .avatar-controls legend { padding: 0; font-size: 14px; font-weight: 600; }
 .avatar-frame { display: grid; place-items: center; flex: 0 0 120px; width: 120px; height: 120px; overflow: hidden; border: 1px solid var(--control-border); border-radius: 50%; background: var(--hover-bg); }
@@ -125,7 +121,6 @@ dialog label + label { margin-top: 20px; }
   .portfolio-controls label { flex: auto; }
   .portfolio-controls > button { margin-left: 0; }
   .avatar-controls { flex-direction: column; }
-  .appearance-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .avatar-settings { width: 100%; }
   .portfolio-summary { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
   .portfolio-player { grid-column: 1 / -1; gap: 12px; }
