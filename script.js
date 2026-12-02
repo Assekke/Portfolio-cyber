@@ -126,7 +126,7 @@
     const game = discipline.value.trim();
     const useList = !game || /^(?:dota|дота)\s*2$/i.test(game);
     const control = document.createElement(useList ? "select" : "input");
-    control.className = "min-h-[44px] w-full min-w-0 rounded-m3-medium border border-control-outline bg-input px-[12px] py-[10px] text-on-surface";
+    control.className = "min-h-[44px] w-full min-w-0 rounded-m3-medium border border-control-outline bg-input hover:ring-2 hover:ring-accent-ink px-[12px] py-[10px] text-on-surface";
     control.id = "role";
     control.name = "role";
     if (useList) {
@@ -231,14 +231,14 @@
         actions.className = "record-actions";
         const edit = document.createElement("button");
         edit.type = "button";
-        edit.className = "secondary";
+        edit.className = "secondary min-h-[44px] cursor-pointer rounded-m3-medium border border-control-outline bg-surface-container px-[18px] py-[10px] font-bold text-on-surface hover:outline-2 hover:outline-offset-2 hover:outline-on-surface disabled:cursor-default disabled:opacity-55";
         edit.textContent = "Редактировать";
         edit.setAttribute("aria-label", `Редактировать команду ${team.name}`);
         edit.dataset.editTeam = team.id;
         edit.addEventListener("click", () => openTeam(team));
         const remove = document.createElement("button");
         remove.type = "button";
-        remove.className = "secondary";
+        remove.className = "secondary min-h-[44px] cursor-pointer rounded-m3-medium border border-control-outline bg-surface-container px-[18px] py-[10px] font-bold text-on-surface hover:outline-2 hover:outline-offset-2 hover:outline-on-surface disabled:cursor-default disabled:opacity-55";
         remove.textContent = "Удалить";
         remove.setAttribute("aria-label", `Удалить команду ${team.name}`);
         remove.addEventListener("click", () => {
@@ -348,14 +348,14 @@
         actions.className = "record-actions";
         const edit = document.createElement("button");
         edit.type = "button";
-        edit.className = "secondary";
+        edit.className = "secondary min-h-[44px] cursor-pointer rounded-m3-medium border border-control-outline bg-surface-container px-[18px] py-[10px] font-bold text-on-surface hover:outline-2 hover:outline-offset-2 hover:outline-on-surface disabled:cursor-default disabled:opacity-55";
         edit.textContent = "Редактировать";
         edit.setAttribute("aria-label", `Редактировать достижение ${card.title}`);
         edit.dataset.editAchievement = card.id;
         edit.addEventListener("click", () => openAchievement(card));
         const remove = document.createElement("button");
         remove.type = "button";
-        remove.className = "secondary";
+        remove.className = "secondary min-h-[44px] cursor-pointer rounded-m3-medium border border-control-outline bg-surface-container px-[18px] py-[10px] font-bold text-on-surface hover:outline-2 hover:outline-offset-2 hover:outline-on-surface disabled:cursor-default disabled:opacity-55";
         remove.textContent = "Удалить";
         remove.setAttribute("aria-label", `Удалить достижение ${card.title}`);
         remove.addEventListener("click", () => {
@@ -615,7 +615,7 @@
       const item = document.createElement("li");
       const button = document.createElement("button");
       button.type = "button";
-      button.className = "secondary";
+      button.className = "secondary min-h-[44px] cursor-pointer rounded-m3-medium border border-control-outline bg-surface-container px-[18px] py-[10px] font-bold text-on-surface hover:outline-2 hover:outline-offset-2 hover:outline-on-surface disabled:cursor-default disabled:opacity-55";
       button.textContent = player.nickname;
       const color = roleColors[dotaRoles.indexOf(role || (isDota(player.discipline) ? player.role : ""))];
       if (color) {
