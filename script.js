@@ -3,6 +3,7 @@
 (() => {
   const storageKey = "esports-player-portfolios-v2";
   const legacyKey = "esports-player-portfolio-v1";
+  const themeKey = "esports-site-theme";
   const fields = ["nickname", "discipline", "role", "statistics", "achievements", "contacts"];
   const dotaRoles = ["Кэрри", "Мидер", "Оффлейнер", "Саппорт", "Полная поддержка"];
   const roleColors = ["#A92B39", "#E99A45", "#A77AE3", "#55A9D8", "#69B985"];
@@ -89,7 +90,7 @@
 
   function readForm() {
     return { ...Object.fromEntries(fields.map((field) => [field, document.getElementById(field).value])), avatar: draftAvatar,
-      accentColor: accentColor.value, theme: theme.value, teams: draftTeams.map((team) => ({ ...team })),
+      accentColor: accentColor.value, theme: (newDraft ?? state.portfolios.find((player) => player.id === state.activeId))?.theme ?? "dark", teams: draftTeams.map((team) => ({ ...team })),
       achievementCards: draftAchievementCards.map((card) => ({ ...card })),
       additionalRoles: roleCheckboxes.filter((input) => input.checked).map((input) => input.value),
       dotabuff: dotabuffField.hidden && !validDotabuff(dotabuff.value.trim())
@@ -435,19 +436,26 @@
 
   function applyAppearance() {
     const root = document.documentElement;
-    root.dataset.theme = theme.value;
+    root.dataset.theme = theme.checked ? "light" : "dark";
     root.style.setProperty("--accent", accentColor.value);
     const accentLuminance = luminance(accentColor.value);
     root.style.setProperty("--on-accent", (accentLuminance + .05) / .05 >= 1.05 / (accentLuminance + .05) ? "#000000" : "#ffffff");
     const styles = getComputedStyle(root);
     const backgrounds = ["--page-bg", "--surface", "--input-bg", "--hover-bg"].map((name) => luminance(styles.getPropertyValue(name).trim()));
     // Preserve the selected button color; adjust text and focus accents for contrast.
-    root.style.setProperty("--accent-ink", readableAccent(accentColor.value, backgrounds, theme.value === "light" ? 0 : 255));
+    root.style.setProperty("--accent-ink", readableAccent(accentColor.value, backgrounds, theme.checked ? 0 : 255));
   }
 
   accentColor.addEventListener("input", applyAppearance);
   accentColor.addEventListener("change", applyAppearance);
-  theme.addEventListener("change", applyAppearance);
+  theme.addEventListener("change", () => {
+    applyAppearance();
+    try {
+      localStorage.setItem(themeKey, theme.checked ? "light" : "dark");
+    } catch {
+      message("Не удалось сохранить тему сайта. После обновления страницы она может измениться.", true);
+    }
+  });
 
   function isDirty() {
     return !editor.hidden && (Boolean(newDraft) || JSON.stringify(readForm()) !== baseline);
@@ -675,7 +683,6 @@
     teamsFeedback.textContent = "";
     renderTeams(draftTeams, true);
     accentColor.value = player?.accentColor ?? defaultAccent;
-    theme.value = player?.theme ?? "dark";
     applyAppearance();
     draftAvatar = player?.avatar ?? "";
     refreshAvatar();
@@ -969,6 +976,12 @@
   } catch {
     storageReadFailed = true;
     message(readError, true);
+  }
+  try {
+    const savedTheme = localStorage.getItem(themeKey);
+    theme.checked = savedTheme === "light";
+  } catch {
+    message("Не удалось прочитать тему сайта. Выбрана тёмная тема.", true);
   }
   loadActive();
 })();
