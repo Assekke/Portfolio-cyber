@@ -5,10 +5,10 @@
   background: var(--page-bg);
   line-height: 1.5;
   --muted: #a6b2b8;
-  --accent: #c1f66b;
-  --accent-ink: #c1f66b;
+  --accent: #ff4500;
+  --accent-ink: #ff8563;
   --on-accent: #000000;
-  --page-bg: #101416;
+  --page-bg: #1a1110;
   --surface: #181e21;
   --input-bg: #101618;
   --hover-bg: #273239;
@@ -23,7 +23,7 @@
 }
 :root[data-theme="light"] {
   color-scheme: light;
-  --page-bg: #f4f6f7;
+  --page-bg: #fff8f6;
   --surface: #ffffff;
   --input-bg: #ffffff;
   --hover-bg: #e8eef1;
@@ -39,9 +39,6 @@
 * { box-sizing: border-box; -webkit-text-stroke: 0.005em currentColor; }
 [hidden] { display: none !important; }
 body { margin: 0; }
-.site-header { display: flex; align-items: center; gap: 12px; padding: 12px max(20px, calc((100% - 960px) / 2)); border-bottom: 1px solid var(--line); font-size: 12px; font-weight: 700; letter-spacing: 1.3px; }
-.brand-mark { color: var(--accent-ink); font-size: 28px; line-height: 1; }
-.local-note { margin-left: auto; color: var(--muted); font-weight: 400; letter-spacing: 0; }
 main { max-width: 960px; margin: 0 auto; padding: 20px 24px; }
 .eyebrow { color: var(--accent-ink); font-size: 11px; letter-spacing: 2px; font-weight: 700; }
 h1, #editor-title { font-size: clamp(30px, 6vw, 52px); line-height: 1.15; letter-spacing: -1.5px; margin: 14px 0; overflow-wrap: anywhere; }
@@ -131,8 +128,6 @@ dialog form { padding: 0; border: 0; }
 dialog label + label { margin-top: 20px; }
 .dialog-actions { display: flex; flex-direction: column; gap: 12px; margin-top: 16px; }
 @media (max-width: 600px) {
-  .site-header { padding: 12px 16px; flex-wrap: wrap; gap: 8px; }
-  .local-note { flex-basis: 100%; margin-left: 26px; }
   main { padding: 16px; }
   form { padding: 16px; }
   .form-grid, .portfolio-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }

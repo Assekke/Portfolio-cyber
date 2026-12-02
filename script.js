@@ -32,7 +32,7 @@
   const newNickname = document.getElementById("new-nickname");
   const accentColor = document.getElementById("accent-color");
   const theme = document.getElementById("theme");
-  const defaultAccent = "#c1f66b";
+  const defaultAccent = "#ff4500";
   const exportButton = document.getElementById("export-pdf");
   const exportDialog = document.getElementById("export-dialog");
   const teamDialog = document.getElementById("team-dialog");

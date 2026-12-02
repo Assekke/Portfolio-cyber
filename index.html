@@ -6,13 +6,40 @@
   <title>Портфолио киберспортсмена</title>
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   <style type="text/tailwindcss">
-    @theme { }
+    @theme {
+      --color-primary: #ff4500;
+      --color-on-primary: #210800;
+      --color-primary-container: #ffdbcf;
+      --color-on-primary-container: #3b0900;
+      --color-surface: var(--page-bg);
+      --color-on-surface: var(--text);
+      --color-surface-container: var(--surface);
+      --color-outline: var(--line);
+      --color-error: var(--error);
+      --color-on-error: #ffffff;
+      --color-accent-ink: var(--accent-ink);
+      --color-muted: var(--muted);
+      --font-body: Consolas, "Courier New", monospace;
+      --text-display: 3.25rem;
+      --text-headline: 2rem;
+      --text-title: 1.25rem;
+      --text-body: 1rem;
+      --text-label: 0.75rem;
+      --radius-m3-small: 4px;
+      --radius-m3-medium: 8px;
+      --radius-m3-large: 12px;
+      --radius-m3-extra-large: 16px;
+      --radius-m3-extra-extra-large: 28px;
+      --shadow-m3-1: 0 1px 3px rgb(0 0 0 / 20%);
+      --shadow-m3-2: 0 2px 6px rgb(0 0 0 / 20%);
+      --shadow-m3-3: 0 4px 8px rgb(0 0 0 / 20%);
+    }
   </style>
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
 </head>
-<body>
-  <header class="site-header"><span class="brand-mark" aria-hidden="true">/</span> ПОРТФОЛИО ИГРОКА <span class="local-note">Хранится на вашем устройстве</span></header>
+<body class="bg-surface text-on-surface font-body">
+  <header class="site-header flex items-center gap-[12px] border-b border-outline px-[max(20px,calc((100%_-_960px)/2))] py-[12px] text-label font-bold tracking-[1.3px] max-[600px]:flex-wrap max-[600px]:gap-[8px] max-[600px]:px-[16px]"><span class="brand-mark text-accent-ink text-[28px] leading-none" aria-hidden="true">/</span> ПОРТФОЛИО ИГРОКА <span class="local-note ml-auto text-muted font-normal tracking-normal max-[600px]:ml-[26px] max-[600px]:basis-full">Хранится на вашем устройстве</span></header>
   <main>
     <section id="portfolio-summary" class="portfolio-summary" aria-labelledby="portfolio-title" hidden>
       <div class="portfolio-player">
@@ -54,7 +81,7 @@
         <fieldset class="appearance-controls">
           <legend>Оформление</legend>
           <div class="appearance-grid">
-            <label>Основной цвет<input id="accent-color" type="color" value="#c1f66b" aria-describedby="appearance-hint"></label>
+            <label>Основной цвет<input id="accent-color" type="color" value="#ff4500" aria-describedby="appearance-hint"></label>
             <label>Тема<select id="theme" aria-describedby="appearance-hint"><option value="dark">Тёмная</option><option value="light">Светлая</option></select></label>
           </div>
           <p id="appearance-hint" class="hint">Оформление видно сразу. Для сохранения нажмите «Сохранить».</p>
