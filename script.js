@@ -216,7 +216,7 @@
     list.replaceChildren();
     for (const team of teams) {
       const item = document.createElement("li");
-      item.className = "record-card";
+      item.className = "record-card min-w-0 rounded-m3-large border border-outline bg-surface-container p-[16px] text-on-surface break-words";
       const name = document.createElement("h3");
       name.textContent = team.name;
       const role = document.createElement("p");
@@ -333,7 +333,7 @@
     list.replaceChildren();
     for (const card of cards) {
       const item = document.createElement("li");
-      item.className = "record-card";
+      item.className = "record-card min-w-0 rounded-m3-large border border-outline bg-surface-container p-[16px] text-on-surface break-words";
       const title = document.createElement("h3");
       title.textContent = card.title;
       const place = document.createElement("p");
