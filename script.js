@@ -646,7 +646,7 @@
       if (player.id === state.activeId) button.setAttribute("aria-current", "true");
       button.addEventListener("click", () => {
         roleResultsDialog.close();
-        if (player.id !== state.activeId) requestAction({ type: "switch", id: player.id });
+        if (newDraft || player.id !== state.activeId) requestAction({ type: "switch", id: player.id });
         else if (!editor.hidden) requestAction({ type: "view" });
       });
       item.append(button);
