@@ -24,6 +24,9 @@
   const select = document.getElementById("portfolio-select");
   const roleFilter = document.getElementById("role-filter");
   const roleResults = document.getElementById("role-search-results");
+  const roleResultsDialog = document.getElementById("role-results-dialog");
+  const openRoleResults = document.getElementById("open-role-results");
+  const closeRoleResults = document.getElementById("close-role-results");
   const roleSearchEmpty = document.getElementById("role-search-empty");
   const unsavedDialog = document.getElementById("unsaved-dialog");
   const createDialog = document.getElementById("create-dialog");
@@ -624,11 +627,13 @@
 
   function renderRoleResults() {
     const role = roleFilter.value;
-    const matches = state.portfolios.filter((player) => !role ||
-      (isDota(player.discipline) && (player.role === role || (player.additionalRoles ?? []).includes(role))));
+    const matches = state.portfolios.filter((player) => isDota(player.discipline) &&
+      (!role || player.role === role || (player.additionalRoles ?? []).includes(role)));
+    openRoleResults.textContent = `Показать игроков (${matches.length})`;
     roleResults.replaceChildren();
     for (const player of matches) {
       const item = document.createElement("li");
+      item.className = "min-w-0 max-w-full";
       const button = document.createElement("button");
       button.type = "button";
       button.className = "secondary min-h-[44px] cursor-pointer rounded-m3-medium border border-control-outline bg-surface-container px-[18px] py-[10px] font-bold text-on-surface hover:outline-2 hover:outline-offset-2 hover:outline-on-surface disabled:cursor-default disabled:opacity-55";
@@ -640,6 +645,7 @@
       }
       if (player.id === state.activeId) button.setAttribute("aria-current", "true");
       button.addEventListener("click", () => {
+        roleResultsDialog.close();
         if (player.id !== state.activeId) requestAction({ type: "switch", id: player.id });
         else if (!editor.hidden) requestAction({ type: "view" });
       });
@@ -647,7 +653,7 @@
       roleResults.append(item);
     }
     roleSearchEmpty.hidden = matches.length > 0;
-    roleSearchEmpty.textContent = role ? "Игроков с этой ролью пока нет." : "Пока нет сохранённых портфолио.";
+    roleSearchEmpty.textContent = role ? "Игроков с этой ролью пока нет." : "Пока нет сохранённых портфолио Dota 2.";
   }
 
   function updateSelector() {
@@ -669,6 +675,12 @@
   }
 
   roleFilter.addEventListener("change", renderRoleResults);
+  openRoleResults.addEventListener("click", () => {
+    renderRoleResults();
+    roleResultsDialog.showModal();
+    closeRoleResults.focus();
+  });
+  closeRoleResults.addEventListener("click", () => roleResultsDialog.close());
 
   function loadActive(edit = false, focus = false) {
     avatarRequest += 1;
