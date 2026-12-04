@@ -39,11 +39,9 @@
 * { box-sizing: border-box; -webkit-text-stroke: 0.005em currentColor; }
 [hidden] { display: none !important; }
 body { margin: 0; }
-main { max-width: 960px; margin: 0 auto; padding: 20px 24px; }
-.eyebrow { color: var(--accent-ink); font-size: 11px; letter-spacing: 2px; font-weight: 700; }
+.eyebrow { color: var(--accent-ink); letter-spacing: 2px; font-weight: 700; }
 h1, #editor-title { font-size: clamp(30px, 6vw, 52px); line-height: 1.15; letter-spacing: -1.5px; margin: 14px 0; overflow-wrap: anywhere; }
 .intro { color: var(--muted); margin: 0 0 16px; }
-.form-grid, .portfolio-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .full-width { grid-column: 1 / -1; }
 label .hint { font-weight: 400; }
 .additional-roles { min-width: 0; margin: 0; border: 1px solid var(--line); border-radius: 8px; padding: 12px; }
@@ -74,7 +72,6 @@ button span { margin-left: 28px; }
 dt { color: var(--muted); font-size: 13px; margin-bottom: 8px; }
 dd { margin: 0; font-size: 18px; white-space: pre-wrap; overflow-wrap: anywhere; }
 dd.empty { color: var(--muted); font-size: 16px; }
-footer { max-width: 960px; margin: 0 auto; padding: 8px 24px 20px; color: var(--muted); font-size: 12px; }
 .portfolio-controls { display: flex; align-items: flex-end; gap: 16px; margin-bottom: 16px; }
 .portfolio-controls label { flex: 0 1 240px; }
 .portfolio-controls > button { margin-left: auto; }
@@ -114,8 +111,6 @@ dialog form { padding: 0; border: 0; }
 dialog label + label { margin-top: 20px; }
 .dialog-actions { display: flex; flex-direction: column; gap: 12px; margin-top: 16px; }
 @media (max-width: 600px) {
-  main { padding: 16px; }
-  .form-grid, .portfolio-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .actions { align-items: stretch; flex-direction: column; gap: 12px; }
   .portfolio-controls { align-items: stretch; flex-direction: column; }
   .portfolio-controls label { flex: auto; }
@@ -129,7 +124,6 @@ dialog label + label { margin-top: 20px; }
   .portfolio-summary > button { justify-self: end; max-width: 100%; overflow-wrap: anywhere; }
   .section-top, .record-actions { align-items: stretch; flex-direction: column; }
   .portfolio-grid > div { padding: 14px; }
-  footer { padding-left: 16px; padding-right: 16px; }
 }
 @media screen {
   .portfolio-summary { margin-bottom: 8px; }

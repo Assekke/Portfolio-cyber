@@ -47,7 +47,7 @@
 </head>
 <body class="bg-surface text-on-surface font-body">
   <header class="site-header flex items-center gap-[12px] border-b border-outline px-[max(20px,calc((100%_-_960px)/2))] py-[12px] text-label font-bold tracking-[1.3px] max-[600px]:flex-wrap max-[600px]:gap-[8px] max-[600px]:px-[16px]"><span class="brand-mark text-accent-ink text-[28px] leading-none" aria-hidden="true">/</span> ПОРТФОЛИО ИГРОКА <label class="ml-auto inline-flex min-w-0 flex-col gap-[4px] text-[12px] font-semibold print:hidden" for="theme"><span class="flex w-[96px] justify-between"><span>Тёмная</span><span>Светлая</span></span><span class="relative inline-flex min-h-[44px] w-[96px] items-center"><input class="peer absolute inset-0 z-10 h-full w-full cursor-pointer opacity-0" id="theme" type="checkbox" role="switch" aria-label="Светлая тема"><span aria-hidden="true" class="relative h-[24px] w-[96px] rounded-full border border-control-outline bg-input peer-hover:ring-2 peer-hover:ring-accent-ink peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent-ink peer-checked:[&>span]:translate-x-[72px]"><span class="absolute left-[3px] top-[3px] h-[16px] w-[16px] rounded-full bg-accent-ink transition-transform"></span></span></span></label> <span class="local-note ml-auto text-muted font-normal tracking-normal max-[600px]:ml-[26px] max-[600px]:basis-full">Хранится на вашем устройстве</span></header>
-  <main>
+  <main class="mx-auto max-w-[960px] px-[16px] py-[16px] sm:px-[24px] sm:py-[20px]">
     <section id="portfolio-summary" class="portfolio-summary" aria-labelledby="portfolio-title" hidden>
       <div class="portfolio-player">
         <div class="avatar-frame portfolio-avatar">
@@ -55,7 +55,7 @@
           <span id="view-avatar-placeholder" class="avatar-placeholder">Нет аватара</span>
         </div>
         <div class="portfolio-identity">
-          <p class="eyebrow">ПОРТФОЛИО КИБЕРСПОРТСМЕНА</p>
+          <p class="eyebrow text-[12px]">ПОРТФОЛИО КИБЕРСПОРТСМЕНА</p>
           <h1 id="portfolio-title" tabindex="-1"></h1>
         </div>
       </div>
@@ -79,7 +79,7 @@
       <button class="min-h-[44px] cursor-pointer rounded-m3-medium border px-[18px] py-[10px] font-bold hover:outline-2 hover:outline-offset-2 hover:outline-on-surface disabled:cursor-default disabled:opacity-55 border-primary bg-primary text-on-primary" id="new-button" type="button">Создать портфолио</button>
     </section>
     <section id="editor" aria-labelledby="editor-title">
-      <p class="eyebrow">ВАША ИГРА. ВАШ ОПЫТ.</p>
+      <p class="eyebrow text-[12px]">ВАША ИГРА. ВАШ ОПЫТ.</p>
       <h2 id="editor-title">Расскажите о себе</h2>
       <p class="intro">Соберите дисциплину, результаты и контакты в одном портфолио.</p>
       <form class="rounded-m3-extra-large border border-outline bg-surface-container p-[20px] max-[600px]:p-[16px]" id="player-form" novalidate>
@@ -97,7 +97,7 @@
             <p id="avatar-error" class="error" role="alert"></p>
           </div>
         </fieldset>
-        <div class="form-grid">
+        <div class="form-grid grid grid-cols-1 gap-[16px] sm:grid-cols-2">
           <label class="flex min-w-0 flex-col gap-[6px] text-[14px] font-semibold"><span>Никнейм <span class="hint">(обязательно)</span></span><input class="min-h-[44px] w-full min-w-0 rounded-m3-medium border border-control-outline bg-input hover:ring-2 hover:ring-accent-ink px-[12px] py-[10px] text-on-surface" id="nickname" name="nickname" autocomplete="nickname" required aria-describedby="nickname-error"><span id="nickname-error" class="error" hidden>Введите никнейм.</span></label>
           <label class="flex min-w-0 flex-col gap-[6px] text-[14px] font-semibold">Игровая дисциплина<input class="min-h-[44px] w-full min-w-0 rounded-m3-medium border border-control-outline bg-input hover:ring-2 hover:ring-accent-ink px-[12px] py-[10px] text-on-surface" id="discipline" name="discipline" placeholder="Например, Dota 2"></label>
           <label id="dotabuff-field" class="flex min-w-0 flex-col gap-[6px] text-[14px] font-semibold full-width">Ссылка на Dotabuff <span class="hint">(по желанию)</span><input class="min-h-[44px] w-full min-w-0 rounded-m3-medium border border-control-outline bg-input hover:ring-2 hover:ring-accent-ink px-[12px] py-[10px] text-on-surface" id="dotabuff" type="url" placeholder="https://www.dotabuff.com/players/..." aria-describedby="dotabuff-error"><span id="dotabuff-error" class="error" role="alert" hidden>Введите ссылку HTTPS на сайт dotabuff.com.</span></label>
@@ -142,7 +142,7 @@
     </section>
 
     <section id="portfolio" aria-labelledby="portfolio-title" hidden>
-      <dl class="portfolio-grid">
+      <dl class="portfolio-grid grid grid-cols-1 gap-[16px] sm:grid-cols-2">
         <div class="min-w-0 rounded-m3-large border border-outline bg-surface-container p-[16px] text-on-surface"><dt>Игровая дисциплина</dt><dd id="view-discipline"></dd></div>
         <div class="min-w-0 rounded-m3-large border border-outline bg-surface-container p-[16px] text-on-surface"><dt>Роль</dt><dd id="view-role"></dd></div>
         <div id="view-additional-roles-card" class="min-w-0 rounded-m3-large border border-outline bg-surface-container p-[16px] text-on-surface"><dt>Дополнительные роли</dt><dd id="view-additional-roles"></dd></div>
@@ -250,6 +250,6 @@
       </div>
     </dialog>
   </main>
-  <footer>Ваша следующая глава начинается здесь.</footer>
+  <footer class="mx-auto max-w-[960px] px-[16px] pb-[20px] pt-[8px] text-[12px] text-muted sm:px-[24px]">Ваша следующая глава начинается здесь.</footer>
 </body>
 </html>
