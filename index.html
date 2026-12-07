@@ -59,12 +59,12 @@
           <h1 id="portfolio-title" tabindex="-1"></h1>
         </div>
       </div>
-      <img class="portfolio-brand" src="images/logo.png" alt="ASDS Games" width="1774" height="887">
-      <button class="min-h-[44px] cursor-pointer rounded-m3-medium border px-[18px] py-[10px] font-bold hover:outline-2 hover:outline-offset-2 hover:outline-on-surface disabled:cursor-default disabled:opacity-55 border-primary bg-primary text-on-primary" id="edit-button" type="button">Редактировать</button>
+      <img class="portfolio-brand hidden sm:block" src="images/logo.png" alt="ASDS Games" width="1774" height="887">
+      <button class="min-h-[44px] cursor-pointer rounded-m3-medium border px-[18px] py-[10px] font-bold hover:outline-2 hover:outline-offset-2 hover:outline-on-surface disabled:cursor-default disabled:opacity-55 border-primary bg-primary text-on-primary max-sm:col-start-2" id="edit-button" type="button">Редактировать</button>
     </section>
-    <section class="portfolio-controls" aria-label="Выбор портфолио и роли">
-      <label class="flex min-w-0 flex-col gap-[6px] text-[14px] font-semibold" for="portfolio-select">Игровое портфолио<select class="min-h-[44px] w-full min-w-0 rounded-m3-medium border border-control-outline bg-input hover:ring-2 hover:ring-accent-ink px-[12px] py-[10px] text-on-surface" id="portfolio-select"><option value="">Пока нет сохранённых портфолио</option></select></label>
-      <label class="flex min-w-0 flex-col gap-[6px] text-[14px] font-semibold" for="role-filter">Позиция Dota 2<select class="min-h-[44px] w-full min-w-0 rounded-m3-medium border border-control-outline bg-input hover:ring-2 hover:ring-accent-ink px-[12px] py-[10px] text-on-surface" id="role-filter">
+    <section class="portfolio-controls mb-[16px] grid grid-cols-2 items-end gap-[16px] sm:flex" aria-label="Выбор портфолио и роли">
+      <label class="col-span-2 flex min-w-0 flex-col gap-[6px] text-[14px] font-semibold sm:flex-[1_1_0%]" for="portfolio-select">Игровое портфолио<select class="min-h-[44px] w-full min-w-0 rounded-m3-medium border border-control-outline bg-input hover:ring-2 hover:ring-accent-ink px-[12px] py-[10px] text-on-surface" id="portfolio-select"><option value="">Пока нет сохранённых портфолио</option></select></label>
+      <label class="col-span-2 flex min-w-0 flex-col gap-[6px] text-[14px] font-semibold sm:flex-[1_1_0%]" for="role-filter">Позиция Dota 2<select class="min-h-[44px] w-full min-w-0 rounded-m3-medium border border-control-outline bg-input hover:ring-2 hover:ring-accent-ink px-[12px] py-[10px] text-on-surface" id="role-filter">
         <option value="">Все роли</option>
         <option value="Кэрри">Кэрри — позиция 1</option>
         <option value="Мидер">Мидер — позиция 2</option>
@@ -72,11 +72,12 @@
         <option value="Саппорт">Саппорт — позиция 4</option>
         <option value="Полная поддержка">Полная поддержка — позиция 5</option>
       </select></label>
-      <div class="flex min-w-0 flex-[0_1_240px] flex-col gap-[6px] text-[14px] font-semibold max-[600px]:flex-auto">
+      <div class="col-span-2 flex min-w-0 flex-col gap-[6px] text-[14px] font-semibold sm:flex-[1_1_0%]">
         <span>Игроки по роли</span>
-        <button id="open-role-results" class="min-h-[44px] w-full min-w-0 cursor-pointer rounded-m3-medium border border-role-control-outline bg-role-control px-[12px] py-[10px] text-left font-semibold text-role-control-text hover:ring-2 hover:ring-accent-ink" type="button" aria-live="polite">Показать игроков (0)</button>
+        <button id="open-role-results" class="min-h-[44px] w-full min-w-0 cursor-pointer rounded-m3-medium border border-role-control-outline bg-role-control px-[12px] py-[10px] text-left font-semibold text-role-control-text hover:ring-2 hover:ring-accent-ink sm:px-[8px] sm:text-[12px]" type="button" aria-live="polite">Показать игроков (0)</button>
       </div>
-      <button class="min-h-[44px] cursor-pointer rounded-m3-medium border px-[18px] py-[10px] font-bold hover:outline-2 hover:outline-offset-2 hover:outline-on-surface disabled:cursor-default disabled:opacity-55 border-primary bg-primary text-on-primary" id="new-button" type="button">Создать портфолио</button>
+      <img class="order-first w-full max-w-[144px] self-center sm:hidden" src="images/logo.png" alt="ASDS Games" width="1774" height="887">
+      <button class="order-first min-h-[44px] min-w-0 cursor-pointer rounded-m3-medium border px-[12px] py-[10px] font-bold hover:outline-2 hover:outline-offset-2 hover:outline-on-surface disabled:cursor-default disabled:opacity-55 border-primary bg-primary text-on-primary sm:order-none sm:ml-auto" id="new-button" type="button">Создать портфолио</button>
     </section>
     <section id="editor" aria-labelledby="editor-title">
       <p class="eyebrow text-[12px]">ВАША ИГРА. ВАШ ОПЫТ.</p>

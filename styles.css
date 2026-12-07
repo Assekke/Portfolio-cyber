@@ -62,7 +62,7 @@ button span { margin-left: 28px; }
 .portfolio-summary { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 16px; margin-bottom: 16px; }
 .portfolio-player { display: flex; align-items: center; gap: 16px; min-width: 0; }
 .portfolio-player .portfolio-avatar { flex: 0 0 96px; }
-.portfolio-brand { display: block; width: clamp(144px, 24vw, 216px); max-width: 100%; height: auto; justify-self: center; }
+.portfolio-brand { width: clamp(144px, 24vw, 216px); max-width: 100%; height: auto; justify-self: center; }
 .portfolio-summary > button { justify-self: end; }
 .portfolio-identity { min-width: 0; }
 .portfolio-identity .eyebrow { margin: 0 0 6px; }
@@ -72,9 +72,6 @@ button span { margin-left: 28px; }
 dt { color: var(--muted); font-size: 13px; margin-bottom: 8px; }
 dd { margin: 0; font-size: 18px; white-space: pre-wrap; overflow-wrap: anywhere; }
 dd.empty { color: var(--muted); font-size: 16px; }
-.portfolio-controls { display: flex; align-items: flex-end; gap: 16px; margin-bottom: 16px; }
-.portfolio-controls label { flex: 0 1 240px; }
-.portfolio-controls > button { margin-left: auto; }
 select { background: rgb(255 70 70 / 12%); border-color: rgb(225 90 90 / 55%); color: var(--panel-text); }
 select option { background: var(--input-bg); color: var(--text); }
 #role-filter { font-weight: 700; cursor: pointer; }
@@ -110,11 +107,8 @@ dialog h2 { margin-top: 0; overflow-wrap: anywhere; }
 dialog form { padding: 0; border: 0; }
 dialog label + label { margin-top: 20px; }
 .dialog-actions { display: flex; flex-direction: column; gap: 12px; margin-top: 16px; }
-@media (max-width: 600px) {
+@media (max-width: 639px) {
   .actions { align-items: stretch; flex-direction: column; gap: 12px; }
-  .portfolio-controls { align-items: stretch; flex-direction: column; }
-  .portfolio-controls label { flex: auto; }
-  .portfolio-controls > button { margin-left: 0; }
   .avatar-controls { flex-direction: column; }
   .avatar-settings { width: 100%; }
   .portfolio-summary { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
