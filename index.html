@@ -27,6 +27,7 @@
       --color-action: var(--accent);
       --color-on-action: var(--on-accent);
       --font-body: Consolas, "Courier New", monospace;
+      --font-game: "Arial Black", Impact, sans-serif;
       --text-display: 3.25rem;
       --text-headline: 2rem;
       --text-title: 1.25rem;
@@ -57,9 +58,16 @@
         <div class="portfolio-identity">
           <p class="eyebrow text-[12px]">ПОРТФОЛИО КИБЕРСПОРТСМЕНА</p>
           <h1 id="portfolio-title" tabindex="-1"></h1>
+          <p id="greeting" class="mt-[8px] text-on-surface print:hidden"></p>
         </div>
       </div>
-      <img class="portfolio-brand hidden sm:block" src="images/logo.png" alt="ASDS Games" width="1774" height="887">
+      <div class="min-w-0 self-start">
+        <img class="portfolio-brand hidden sm:block" src="images/logo.png" alt="ASDS Games" width="1774" height="887">
+        <div class="mt-[8px] rounded-m3-large border border-accent-ink bg-surface-container p-[8px] text-on-surface print:hidden">
+          <p class="font-game text-[0.525rem] font-bold uppercase tracking-[0.12em] text-accent-ink">▸ Совет дня</p>
+          <p id="daily-tip" class="mt-[8px] text-[0.7rem] text-on-surface"></p>
+        </div>
+      </div>
       <button class="min-h-[44px] cursor-pointer rounded-m3-medium border px-[18px] py-[10px] font-bold hover:outline-2 hover:outline-offset-2 hover:outline-on-surface disabled:cursor-default disabled:opacity-55 border-primary bg-primary text-on-primary max-sm:col-start-2" id="edit-button" type="button">Редактировать</button>
     </section>
     <section class="portfolio-controls mb-[16px] grid grid-cols-2 items-end gap-[16px] sm:flex" aria-label="Выбор портфолио и роли">

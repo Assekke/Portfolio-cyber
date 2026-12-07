@@ -85,6 +85,30 @@
   let achievementFormBaseline = "";
   let printing = false;
 
+  // Показывает приветствие по времени и случайный совет.
+  function showGreeting() {
+    const hour = new Date().getHours();
+    const tips = [
+      "Разминайтесь перед тренировкой.",
+      "Делайте перерывы между играми.",
+      "Обсуждайте тактику с командой.",
+      "Разбирайте свои матчи после игры.",
+      "Высыпайтесь перед соревнованиями."
+    ];
+    let greeting;
+    if (hour < 12) {
+      greeting = "Доброе утро";
+    } else if (hour < 18) {
+      greeting = "Добрый день";
+    } else {
+      greeting = "Добрый вечер";
+    }
+    document.getElementById("greeting").textContent = greeting;
+    document.getElementById("daily-tip").textContent = tips[Math.floor(Math.random() * tips.length)];
+  }
+
+  showGreeting();
+
   function message(text, isError = false) {
     status.textContent = text;
     status.dataset.error = String(isError);
