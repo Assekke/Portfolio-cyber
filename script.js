@@ -120,6 +120,24 @@
     document.getElementById("daily-tip").textContent = tips[tipIndex];
   }
 
+  const toggleTipButton = document.getElementById("toggle-tip");
+  const toggleTipLabel = document.getElementById("toggle-tip-label");
+  const tipContent = document.getElementById("tip-content");
+
+  // Сворачивает и разворачивает совет дня.
+  function toggleTip() {
+    if (tipContent.hidden) {
+      tipContent.hidden = false;
+      toggleTipLabel.textContent = "Свернуть";
+      toggleTipButton.setAttribute("aria-expanded", "true");
+    } else {
+      tipContent.hidden = true;
+      toggleTipLabel.textContent = "Развернуть";
+      toggleTipButton.setAttribute("aria-expanded", "false");
+    }
+  }
+
+  toggleTipButton.addEventListener("click", toggleTip);
   document.getElementById("next-tip").addEventListener("click", showNextTip);
   showGreeting();
 
