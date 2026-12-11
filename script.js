@@ -2,6 +2,15 @@
 
 // Инициализирует страницу портфолио.
 (() => {
+  const tips = [
+    "Разминайтесь перед тренировкой.",
+    "Делайте перерывы между играми.",
+    "Обсуждайте тактику с командой.",
+    "Разбирайте свои матчи после игры.",
+    "Высыпайтесь перед соревнованиями.",
+    "Чтоб не тильтовать ЗНАЙ! Мы все нубы, а ты тем более!)",
+  ];
+  let tipIndex = 0;
   const storageKey = "esports-player-portfolios-v2";
   const legacyKey = "esports-player-portfolio-v1";
   const themeKey = "esports-site-theme";
@@ -89,14 +98,6 @@
   // Показывает приветствие по времени и случайный совет.
   function showGreeting() {
     const hour = new Date().getHours();
-    const tips = [
-      "Разминайтесь перед тренировкой.",
-      "Делайте перерывы между играми.",
-      "Обсуждайте тактику с командой.",
-      "Разбирайте свои матчи после игры.",
-      "Высыпайтесь перед соревнованиями.",
-      "Чтоб не тильтовать ЗНАЙ! Мы все нубы, а ты тем более!)",
-    ];
     let greeting;
     if (hour < 12) {
       greeting = "Доброе утро";
@@ -106,9 +107,20 @@
       greeting = "Добрый вечер";
     }
     document.getElementById("greeting").textContent = greeting;
-    document.getElementById("daily-tip").textContent = tips[Math.floor(Math.random() * tips.length)];
+    tipIndex = Math.floor(Math.random() * tips.length);
+    document.getElementById("daily-tip").textContent = tips[tipIndex];
   }
 
+  // Показывает следующий совет по порядку.
+  function showNextTip() {
+    tipIndex += 1;
+    if (tipIndex >= tips.length) {
+      tipIndex = 0;
+    }
+    document.getElementById("daily-tip").textContent = tips[tipIndex];
+  }
+
+  document.getElementById("next-tip").addEventListener("click", showNextTip);
   showGreeting();
 
   // Показывает сообщение о состоянии или ошибке.
