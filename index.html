@@ -262,6 +262,17 @@
         <button id="cancel-export" class="min-h-[44px] cursor-pointer rounded-m3-medium border px-[18px] py-[10px] font-bold hover:outline-2 hover:outline-offset-2 hover:outline-on-surface disabled:cursor-default disabled:opacity-55 border-control-outline bg-surface-container text-on-surface secondary" type="button">Отмена</button>
       </div>
     </dialog>
+    <section class="mt-[24px] print:hidden" aria-labelledby="feedback-title">
+      <h2 id="feedback-title">Обратная связь</h2>
+      <form id="feedback-form" class="mt-[16px] grid gap-[16px] rounded-m3-extra-large border border-outline bg-surface-container p-[16px]" novalidate>
+        <label class="flex min-w-0 flex-col gap-[8px] text-[14px] font-semibold">Имя<input class="min-h-[44px] w-full min-w-0 rounded-m3-medium border border-control-outline bg-input px-[12px] py-[10px] text-on-surface hover:ring-2 hover:ring-accent-ink" name="name" type="text"></label>
+        <label class="flex min-w-0 flex-col gap-[8px] text-[14px] font-semibold">E-mail<input class="min-h-[44px] w-full min-w-0 rounded-m3-medium border border-control-outline bg-input px-[12px] py-[10px] text-on-surface hover:ring-2 hover:ring-accent-ink" name="email" type="email"></label>
+        <label class="flex min-w-0 flex-col gap-[8px] text-[14px] font-semibold">Номер<input class="min-h-[44px] w-full min-w-0 rounded-m3-medium border border-control-outline bg-input px-[12px] py-[10px] text-on-surface hover:ring-2 hover:ring-accent-ink" name="phone" type="tel"></label>
+        <label class="flex min-w-0 flex-col gap-[8px] text-[14px] font-semibold">Сообщение<textarea class="min-h-[44px] w-full min-w-0 rounded-m3-medium border border-control-outline bg-input px-[12px] py-[10px] text-on-surface hover:ring-2 hover:ring-accent-ink" name="message" rows="4"></textarea></label>
+        <button class="min-h-[44px] cursor-pointer rounded-m3-medium border border-primary bg-primary px-[18px] py-[10px] font-bold text-on-primary hover:outline-2 hover:outline-offset-2 hover:outline-on-surface" type="submit">Отправить</button>
+      </form>
+      <p id="feedback-status" class="mt-[8px] text-on-surface" role="status"></p>
+    </section>
   </main>
   <footer class="mx-auto max-w-[960px] px-[16px] pb-[20px] pt-[8px] text-[12px] text-muted sm:px-[24px]">Ваша следующая глава начинается здесь.</footer>
 </body>

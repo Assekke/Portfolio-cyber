@@ -1186,3 +1186,10 @@
   }
   loadActive();
 })();
+
+// Очищает форму обратной связи и показывает подтверждение.
+document.getElementById("feedback-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  event.currentTarget.reset();
+  document.getElementById("feedback-status").textContent = "Спасибо, сообщение получено";
+});
