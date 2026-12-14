@@ -1198,9 +1198,15 @@ const feedbackPhoneError = document.getElementById("feedback-phone-error");
 const feedbackMessageError = document.getElementById("feedback-message-error");
 const feedbackStatus = document.getElementById("feedback-status");
 
+// Проверяет длину имени без пробелов по краям.
+const isFeedbackNameValid = () => {
+  const length = feedbackName.value.trim().length;
+  return length >= 3 && length <= 25;
+};
+
 // Скрывает ошибку имени после исправления.
 feedbackName.addEventListener("input", () => {
-  if (feedbackName.value.trim().length >= 3) feedbackNameError.hidden = true;
+  if (isFeedbackNameValid()) feedbackNameError.hidden = true;
 });
 
 // Проверяет заполнение и формат электронной почты.
@@ -1210,7 +1216,7 @@ const isFeedbackEmailValid = () => feedbackEmail.value.trim() !== "" && !feedbac
 const isFeedbackPhoneValid = () => {
   const phone = feedbackPhone.value;
   const digits = phone.replace(/\D/g, "");
-  return /^[\d\s()+-]+$/.test(phone) && digits.length >= 10 && digits.length <= 15;
+  return /^[\d\s()+-]+$/.test(phone) && digits.length >= 10 && digits.length <= 15 && !/^(\d)\1+$/.test(digits);
 };
 
 // Скрывает ошибку почты после исправления.
@@ -1231,7 +1237,7 @@ feedbackMessage.addEventListener("input", () => {
 // Проверяет поля формы и показывает подтверждение.
 feedbackForm.addEventListener("submit", (event) => {
   event.preventDefault();
-  feedbackNameError.hidden = feedbackName.value.trim().length >= 3;
+  feedbackNameError.hidden = isFeedbackNameValid();
   feedbackEmailError.hidden = isFeedbackEmailValid();
   feedbackPhoneError.hidden = isFeedbackPhoneValid();
   feedbackMessageError.hidden = feedbackMessage.value.trim().length >= 10;
