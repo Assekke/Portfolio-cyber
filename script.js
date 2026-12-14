@@ -1187,9 +1187,32 @@
   loadActive();
 })();
 
-// Очищает форму обратной связи и показывает подтверждение.
-document.getElementById("feedback-form").addEventListener("submit", (event) => {
+const feedbackForm = document.getElementById("feedback-form");
+const feedbackName = feedbackForm.elements.namedItem("name");
+const feedbackMessage = feedbackForm.elements.namedItem("message");
+const feedbackNameError = document.getElementById("feedback-name-error");
+const feedbackMessageError = document.getElementById("feedback-message-error");
+const feedbackStatus = document.getElementById("feedback-status");
+
+// Скрывает ошибку имени после исправления.
+feedbackName.addEventListener("input", () => {
+  if (feedbackName.value.trim().length >= 2) feedbackNameError.hidden = true;
+});
+
+// Скрывает ошибку сообщения после исправления.
+feedbackMessage.addEventListener("input", () => {
+  if (feedbackMessage.value.trim().length >= 10) feedbackMessageError.hidden = true;
+});
+
+// Проверяет имя и сообщение и показывает подтверждение.
+feedbackForm.addEventListener("submit", (event) => {
   event.preventDefault();
+  feedbackNameError.hidden = feedbackName.value.trim().length >= 2;
+  feedbackMessageError.hidden = feedbackMessage.value.trim().length >= 10;
+  if (!feedbackNameError.hidden || !feedbackMessageError.hidden) {
+    feedbackStatus.textContent = "";
+    return;
+  }
   event.currentTarget.reset();
-  document.getElementById("feedback-status").textContent = "Спасибо, сообщение получено";
+  feedbackStatus.textContent = "Спасибо, сообщение получено";
 });
