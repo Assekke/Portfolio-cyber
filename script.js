@@ -1189,8 +1189,12 @@
 
 const feedbackForm = document.getElementById("feedback-form");
 const feedbackName = feedbackForm.elements.namedItem("name");
+const feedbackEmail = feedbackForm.elements.namedItem("email");
+const feedbackPhone = feedbackForm.elements.namedItem("phone");
 const feedbackMessage = feedbackForm.elements.namedItem("message");
 const feedbackNameError = document.getElementById("feedback-name-error");
+const feedbackEmailError = document.getElementById("feedback-email-error");
+const feedbackPhoneError = document.getElementById("feedback-phone-error");
 const feedbackMessageError = document.getElementById("feedback-message-error");
 const feedbackStatus = document.getElementById("feedback-status");
 
@@ -1199,17 +1203,39 @@ feedbackName.addEventListener("input", () => {
   if (feedbackName.value.trim().length >= 2) feedbackNameError.hidden = true;
 });
 
+// Проверяет заполнение и формат электронной почты.
+const isFeedbackEmailValid = () => feedbackEmail.value.trim() !== "" && !feedbackEmail.validity.typeMismatch;
+
+// Проверяет допустимые символы и количество цифр номера.
+const isFeedbackPhoneValid = () => {
+  const phone = feedbackPhone.value;
+  const digits = phone.replace(/\D/g, "");
+  return /^[\d\s()+-]+$/.test(phone) && digits.length >= 10 && digits.length <= 15;
+};
+
+// Скрывает ошибку почты после исправления.
+feedbackEmail.addEventListener("input", () => {
+  if (isFeedbackEmailValid()) feedbackEmailError.hidden = true;
+});
+
+// Скрывает ошибку номера после исправления.
+feedbackPhone.addEventListener("input", () => {
+  if (isFeedbackPhoneValid()) feedbackPhoneError.hidden = true;
+});
+
 // Скрывает ошибку сообщения после исправления.
 feedbackMessage.addEventListener("input", () => {
   if (feedbackMessage.value.trim().length >= 10) feedbackMessageError.hidden = true;
 });
 
-// Проверяет имя и сообщение и показывает подтверждение.
+// Проверяет поля формы и показывает подтверждение.
 feedbackForm.addEventListener("submit", (event) => {
   event.preventDefault();
   feedbackNameError.hidden = feedbackName.value.trim().length >= 2;
+  feedbackEmailError.hidden = isFeedbackEmailValid();
+  feedbackPhoneError.hidden = isFeedbackPhoneValid();
   feedbackMessageError.hidden = feedbackMessage.value.trim().length >= 10;
-  if (!feedbackNameError.hidden || !feedbackMessageError.hidden) {
+  if (!feedbackNameError.hidden || !feedbackEmailError.hidden || !feedbackPhoneError.hidden || !feedbackMessageError.hidden) {
     feedbackStatus.textContent = "";
     return;
   }
