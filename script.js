@@ -1200,7 +1200,7 @@ const feedbackStatus = document.getElementById("feedback-status");
 
 // Скрывает ошибку имени после исправления.
 feedbackName.addEventListener("input", () => {
-  if (feedbackName.value.trim().length >= 2) feedbackNameError.hidden = true;
+  if (feedbackName.value.trim().length >= 3) feedbackNameError.hidden = true;
 });
 
 // Проверяет заполнение и формат электронной почты.
@@ -1231,7 +1231,7 @@ feedbackMessage.addEventListener("input", () => {
 // Проверяет поля формы и показывает подтверждение.
 feedbackForm.addEventListener("submit", (event) => {
   event.preventDefault();
-  feedbackNameError.hidden = feedbackName.value.trim().length >= 2;
+  feedbackNameError.hidden = feedbackName.value.trim().length >= 3;
   feedbackEmailError.hidden = isFeedbackEmailValid();
   feedbackPhoneError.hidden = isFeedbackPhoneValid();
   feedbackMessageError.hidden = feedbackMessage.value.trim().length >= 10;
