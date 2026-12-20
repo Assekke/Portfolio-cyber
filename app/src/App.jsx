@@ -5,6 +5,7 @@ const portfolios = [
   { id: 'dota-carry', nickname: 'Storm', game: 'Dota 2', role: 'Кэрри' },
   { id: 'dota-mid', nickname: 'Storm', game: 'Dota 2', role: 'Мидер' },
   { id: 'cs2-sniper', nickname: 'Storm', game: 'Counter-Strike 2', role: 'Снайпер' },
+  { id: 'fortnite-support', nickname: 'Day2to', game: 'fortnite', role: 'support' },
 ]
 
 // Выводит заголовок страницы и список демонстрационных портфолио.
