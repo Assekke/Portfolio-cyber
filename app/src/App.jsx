@@ -1,3 +1,4 @@
+import Header from './components/Header.jsx'
 import PortfolioCard from './components/PortfolioCard.jsx'
 import './App.css'
 
@@ -12,9 +13,7 @@ const portfolios = [
 export default function App() {
   return (
     <main className="mx-auto max-w-[960px] px-4 py-8 sm:px-6">
-      <h1 className="mb-6 text-headline font-bold leading-tight sm:mb-8">
-        Портфолио киберспортсмена на React
-      </h1>
+      <Header title="ASDS кибер-портфолио" subtitle="" />
       <ul role="list" className="grid gap-4 sm:grid-cols-3">
         {portfolios.map(({ id, nickname, game, role }) => (
           <li key={id}>
