@@ -1229,9 +1229,16 @@ feedbackPhone.addEventListener("input", () => {
   if (isFeedbackPhoneValid()) feedbackPhoneError.hidden = true;
 });
 
-// Скрывает ошибку сообщения после исправления.
+// Показывает, сколько символов не хватает в сообщении.
+const updateFeedbackMessageError = () => {
+  const missing = 30 - feedbackMessage.value.trim().length;
+  feedbackMessageError.hidden = missing <= 0;
+  feedbackMessageError.textContent = missing > 0 ? `Не хватает символов: ${missing}` : "";
+};
+
+// Обновляет видимую ошибку сообщения после ввода.
 feedbackMessage.addEventListener("input", () => {
-  if (feedbackMessage.value.trim().length >= 10) feedbackMessageError.hidden = true;
+  if (!feedbackMessageError.hidden) updateFeedbackMessageError();
 });
 
 // Проверяет поля формы и показывает подтверждение.
@@ -1240,7 +1247,7 @@ feedbackForm.addEventListener("submit", (event) => {
   feedbackNameError.hidden = isFeedbackNameValid();
   feedbackEmailError.hidden = isFeedbackEmailValid();
   feedbackPhoneError.hidden = isFeedbackPhoneValid();
-  feedbackMessageError.hidden = feedbackMessage.value.trim().length >= 10;
+  updateFeedbackMessageError();
   if (!feedbackNameError.hidden || !feedbackEmailError.hidden || !feedbackPhoneError.hidden || !feedbackMessageError.hidden) {
     feedbackStatus.textContent = "";
     return;
