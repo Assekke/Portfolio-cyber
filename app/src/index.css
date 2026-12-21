@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #fa8072;
+  --color-surface: #1a1110;
+  --color-surface-container: #181e21;
+  --color-on-surface: #eef2f5;
+  --color-outline: #70838e;
+  --color-muted: #a6b2b8;
+  --font-body: Consolas, "Courier New", monospace;
+  --text-headline: 2rem;
+  --text-title: 1.25rem;
+  --text-label: 0.75rem;
+  --radius-m3-large: 12px;
+  --shadow-m3-1: 0 1px 3px rgb(0 0 0 / 20%);
+}
