@@ -1,25 +1,33 @@
-// Показывает данные игрока и кнопку удаления карточки.
-export default function PortfolioCard({ nickname, game, role, onDelete }) {
+import { Badge } from './ui/badge.jsx'
+import { Button } from './ui/button.jsx'
+import { Card } from './ui/card.jsx'
+import { portfolioFields } from '../lib/portfolio.js'
+
+// Показывает сохранённое портфолио и открывает его редактор.
+export default function PortfolioCard({ portfolio, onEdit }) {
   return (
-    <article className="h-full min-w-0 rounded-m3-large border border-outline bg-surface-container p-4 shadow-m3-1 [overflow-wrap:anywhere] sm:p-6">
-      <h2 className="text-title font-bold text-primary">{nickname}</h2>
-      <dl className="mt-4 space-y-2">
-        <div>
-          <dt className="text-label text-muted">Игровая дисциплина</dt>
-          <dd>{game}</dd>
+    <section aria-labelledby="portfolio-title" className="space-y-4 [overflow-wrap:anywhere]">
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div className="min-w-0">
+          <p className="text-xs font-bold tracking-widest text-primary">ПОРТФОЛИО КИБЕРСПОРТСМЕНА</p>
+          <h1 id="portfolio-title" className="mt-2 whitespace-pre-wrap text-headline font-bold leading-tight">{portfolio.nickname}</h1>
         </div>
-        <div>
-          <dt className="text-label text-muted">Игровая роль</dt>
-          <dd>{role}</dd>
-        </div>
+        <Button type="button" className="min-h-11 px-4" onClick={onEdit}>Редактировать</Button>
+      </div>
+      <dl className="grid gap-4 sm:grid-cols-2">
+        {portfolioFields.slice(1).map(({ name, label }) => (
+          <Card key={name} className="min-w-0 gap-2 px-4 py-4">
+            <dt className="text-sm text-muted-foreground">{label}</dt>
+            <dd className="whitespace-pre-wrap">
+              {name === 'role' && portfolio.role.trim() ? (
+                <Badge variant="outline" className="h-auto max-w-full whitespace-pre-wrap px-2 py-1 text-sm">
+                  {portfolio.role}
+                </Badge>
+              ) : (portfolio[name].trim() ? portfolio[name] : 'Не указано')}
+            </dd>
+          </Card>
+        ))}
       </dl>
-      <button
-        type="button"
-        className="mt-4 min-h-[44px] cursor-pointer rounded-m3-large border border-outline bg-surface-container px-4 text-on-surface"
-        onClick={onDelete}
-      >
-        Удалить
-      </button>
-    </article>
+    </section>
   )
 }

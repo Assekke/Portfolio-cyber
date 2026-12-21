@@ -1,83 +1,126 @@
 import { useState } from 'react'
+import CreatePortfolioDialog from './components/CreatePortfolioDialog.jsx'
 import Header from './components/Header.jsx'
 import PortfolioCard from './components/PortfolioCard.jsx'
 import PortfolioForm from './components/PortfolioForm.jsx'
-import './App.css'
+import { Label } from './components/ui/label.jsx'
+import { emptyDraft, makePortfolio, portfolioFields, savePortfolios } from './lib/portfolio.js'
 
-const portfolioStorageKey = 'cyber-portfolio-react-portfolios'
+// Показывает редактор или активное портфолио и управляет сохранением.
+export default function App({ initialStorage }) {
+  const [storage, setStorage] = useState(initialStorage)
+  const [draft, setDraft] = useState(null)
+  const [message, setMessage] = useState(initialStorage.migrationMessage ?? null)
+  const { data } = storage
+  const active = data.portfolios.find(({ id }) => id === data.activeId)
+  const editing = draft !== null || !active
+  const baseline = active ?? emptyDraft
+  const dirty = draft !== null && (draft.id !== baseline.id ||
+    portfolioFields.some(({ name }) => draft[name] !== baseline[name]))
 
-const initialPortfolios = [
-  { id: 'dota-carry', nickname: 'Storm', game: 'Dota 2', role: 'Кэрри' },
-  { id: 'dota-mid', nickname: 'Storm', game: 'Dota 2', role: 'Мидер' },
-  { id: 'cs2-sniper', nickname: 'Storm', game: 'Counter-Strike 2', role: 'Снайпер' },
-  { id: 'fortnite-support', nickname: 'Day2to', game: 'fortnite', role: 'support' },
-]
-
-// Читает сохранённый список React-страницы или возвращает начальные карточки.
-function loadPortfolios() {
-  try {
-    const savedPortfolios = JSON.parse(localStorage.getItem(portfolioStorageKey))
-    return Array.isArray(savedPortfolios) ? savedPortfolios : initialPortfolios
-  } catch {
-    return initialPortfolios
+  // Записывает новое состояние и оставляет форму открытой при ошибке.
+  function persist(next) {
+    const result = savePortfolios(storage, next)
+    if (result.error) {
+      setMessage({ error: result.error })
+      return false
+    }
+    setStorage(result)
+    return true
   }
-}
 
-// Показывает форму добавления и список портфолио.
-export default function App() {
-  const [portfolios, setPortfolios] = useState(loadPortfolios)
-  const [showPortfolios, setShowPortfolios] = useState(true)
+  // Просит завершить редактирование перед переходом к другому портфолио.
+  function canLeaveEditor() {
+    if (!dirty) return true
+    setMessage({ error: 'Сохраните изменения или нажмите «Отмена» в редакторе.' })
+    return false
+  }
 
-  // Обновляет список портфолио на экране и в хранилище браузера.
-  function savePortfolios(updatedPortfolios) {
-    setPortfolios(updatedPortfolios)
+  // Открывает черновик нового портфолио.
+  function createPortfolio(values) {
+    setDraft(makePortfolio(values))
+    setMessage({ status: 'Нажмите «Сохранить», чтобы записать новое портфолио.' })
+  }
 
-    try {
-      localStorage.setItem(portfolioStorageKey, JSON.stringify(updatedPortfolios))
-    } catch {
-      // При недоступном хранилище изменения действуют до перезагрузки.
+  // Записывает новый выбор и открывает сохранённое портфолио.
+  function selectPortfolio(event) {
+    const id = event.target.value
+    if (id === data.activeId || !canLeaveEditor()) return
+    if (persist({ ...data, activeId: id })) {
+      setDraft(null)
+      setMessage(null)
     }
   }
 
-  // Добавляет карточку и открывает список.
-  function handleAdd(portfolio) {
-    const newPortfolio = { ...portfolio, id: crypto.randomUUID() }
-    savePortfolios([...portfolios, newPortfolio])
-    setShowPortfolios(true)
+  // Обновляет одно поле черновика.
+  function changeField(name, value) {
+    setDraft((current) => ({ ...(current ?? baseline), [name]: value }))
   }
 
-  // Удаляет из списка карточку с указанным идентификатором.
-  function handleDelete(id) {
-    savePortfolios(portfolios.filter((portfolio) => portfolio.id !== id))
+  // Сохраняет черновик и показывает его в режиме просмотра.
+  function saveDraft() {
+    const portfolio = draft?.id ? draft : makePortfolio(draft ?? emptyDraft)
+    const exists = data.portfolios.some(({ id }) => id === portfolio.id)
+    const portfolios = exists
+      ? data.portfolios.map((item) => item.id === portfolio.id ? portfolio : item)
+      : [...data.portfolios, portfolio]
+
+    if (persist({ ...data, activeId: portfolio.id, portfolios })) {
+      setDraft(null)
+      setMessage({ status: 'Портфолио сохранено в этом браузере.' })
+    }
+  }
+
+  // Закрывает редактор и возвращает последние сохранённые данные.
+  function cancelEdit() {
+    setDraft(null)
+    setMessage(null)
   }
 
   return (
-    <main className="mx-auto max-w-[960px] px-4 py-8 sm:px-6">
-      <Header title="ASDS кибер-портфолио" subtitle="" />
-      <PortfolioForm onAdd={handleAdd} />
-      <p className="mb-2" aria-live="polite">Всего портфолио: {portfolios.length}</p>
-      <button
-        type="button"
-        className="mb-4 min-h-[44px] cursor-pointer rounded-m3-large border border-outline bg-surface-container px-4 text-on-surface"
-        aria-expanded={showPortfolios}
-        onClick={() => setShowPortfolios((visible) => !visible)}
-      >
-        {showPortfolios ? 'Скрыть портфолио' : 'Показать портфолио'}
-      </button>
-      {showPortfolios && (
-        <ul role="list" className="grid gap-4 sm:grid-cols-3">
-          {portfolios.map(({ id, nickname, game, role }) => (
-            <li key={id}>
-              <PortfolioCard
-                nickname={nickname}
-                game={game}
-                role={role || 'Не указана'}
-                onDelete={() => handleDelete(id)}
-              />
-            </li>
-          ))}
-        </ul>
-      )}
-    </main>
+    <>
+      <Header />
+      <main className="mx-auto max-w-[960px] space-y-4 px-4 py-4 sm:px-6 sm:py-6">
+        <section aria-label="Выбор портфолио" className="grid items-end gap-4 sm:grid-cols-[minmax(0,1fr)_auto]">
+          <div className="min-w-0 space-y-2">
+            <Label htmlFor="portfolio-select">Игровое портфолио</Label>
+            <select
+              id="portfolio-select"
+              className="min-h-11 w-full min-w-0 rounded-lg border border-input bg-background px-3 text-sm focus-visible:outline-2 focus-visible:outline-ring"
+              value={data.activeId ?? ''}
+              disabled={data.portfolios.length === 0}
+              onChange={selectPortfolio}
+            >
+              {data.portfolios.length === 0 && <option value="">Пока нет сохранённых портфолио</option>}
+              {data.portfolios.map(({ id, nickname }) => (
+                <option key={id} value={id}>{nickname}</option>
+              ))}
+            </select>
+          </div>
+          <CreatePortfolioDialog onOpen={canLeaveEditor} onCreate={createPortfolio} />
+        </section>
+        {(message?.error ?? storage.error) && (
+          <p role="alert" className="text-sm text-destructive">{message?.error ?? storage.error}</p>
+        )}
+        {message?.status && <p role="status" className="text-sm">{message.status}</p>}
+        {editing ? (
+          <PortfolioForm
+            key={draft?.id ?? 'first-portfolio'}
+            portfolio={draft ?? emptyDraft}
+            onChange={changeField}
+            onSave={saveDraft}
+            onCancel={active || draft ? cancelEdit : undefined}
+          />
+        ) : (
+          <PortfolioCard portfolio={active} onEdit={() => {
+            setDraft(active)
+            setMessage(null)
+          }} />
+        )}
+      </main>
+      <footer className="mx-auto max-w-[960px] px-4 py-4 text-xs text-muted-foreground sm:px-6">
+        Ваша следующая глава начинается здесь.
+      </footer>
+    </>
   )
 }
