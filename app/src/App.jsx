@@ -28,18 +28,27 @@ export default function App() {
   const [portfolios, setPortfolios] = useState(loadPortfolios)
   const [showPortfolios, setShowPortfolios] = useState(true)
 
-  // Добавляет карточку, открывает список и сохраняет его в браузере.
-  function handleAdd(portfolio) {
-    const newPortfolio = { ...portfolio, id: crypto.randomUUID() }
-    const updatedPortfolios = [...portfolios, newPortfolio]
+  // Обновляет список портфолио на экране и в хранилище браузера.
+  function savePortfolios(updatedPortfolios) {
     setPortfolios(updatedPortfolios)
-    setShowPortfolios(true)
 
     try {
       localStorage.setItem(portfolioStorageKey, JSON.stringify(updatedPortfolios))
     } catch {
-      // При недоступном хранилище карточка остаётся в списке до перезагрузки.
+      // При недоступном хранилище изменения действуют до перезагрузки.
     }
+  }
+
+  // Добавляет карточку и открывает список.
+  function handleAdd(portfolio) {
+    const newPortfolio = { ...portfolio, id: crypto.randomUUID() }
+    savePortfolios([...portfolios, newPortfolio])
+    setShowPortfolios(true)
+  }
+
+  // Удаляет из списка карточку с указанным идентификатором.
+  function handleDelete(id) {
+    savePortfolios(portfolios.filter((portfolio) => portfolio.id !== id))
   }
 
   return (
@@ -59,7 +68,12 @@ export default function App() {
         <ul role="list" className="grid gap-4 sm:grid-cols-3">
           {portfolios.map(({ id, nickname, game, role }) => (
             <li key={id}>
-              <PortfolioCard nickname={nickname} game={game} role={role || 'Не указана'} />
+              <PortfolioCard
+                nickname={nickname}
+                game={game}
+                role={role || 'Не указана'}
+                onDelete={() => handleDelete(id)}
+              />
             </li>
           ))}
         </ul>
