@@ -1,22 +1,35 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import CreatePortfolioDialog from './components/CreatePortfolioDialog.jsx'
 import Header from './components/Header.jsx'
 import PortfolioCard from './components/PortfolioCard.jsx'
 import PortfolioForm from './components/PortfolioForm.jsx'
+import RoleSearch from './components/RoleSearch.jsx'
+import UnsavedChangesDialog from './components/UnsavedChangesDialog.jsx'
 import { Label } from './components/ui/label.jsx'
-import { emptyDraft, makePortfolio, portfolioFields, savePortfolios } from './lib/portfolio.js'
+import { dotaRoles, showsDotaFields } from './lib/dota.js'
+import { emptyDraft, makePortfolio, portfolioFields, savePortfolios, validateDraft, withPortfolioDraft } from './lib/portfolio.js'
+import { useBeforeUnload } from './lib/useBeforeUnload.js'
 
 // Показывает редактор или активное портфолио и управляет сохранением.
 export default function App({ initialStorage }) {
   const [storage, setStorage] = useState(initialStorage)
   const [draft, setDraft] = useState(null)
   const [message, setMessage] = useState(initialStorage.migrationMessage ?? null)
+  const [fieldError, setFieldError] = useState(null)
+  const [createOpen, setCreateOpen] = useState(false)
+  const [pendingAction, setPendingAction] = useState(null)
+  const returnFocus = useRef(null)
   const { data } = storage
   const active = data.portfolios.find(({ id }) => id === data.activeId)
   const editing = draft !== null || !active
   const baseline = active ?? emptyDraft
   const dirty = draft !== null && (draft.id !== baseline.id ||
-    portfolioFields.some(({ name }) => draft[name] !== baseline[name]))
+    portfolioFields.some(({ name }) => draft[name] !== baseline[name]) ||
+    (draft.dotabuff ?? '') !== (baseline.dotabuff ?? '') ||
+    dotaRoles.some(({ name }) =>
+      (draft.additionalRoles ?? []).includes(name) !== (baseline.additionalRoles ?? []).includes(name)
+    ))
+  useBeforeUnload(dirty)
 
   // Записывает новое состояние и оставляет форму открытой при ошибке.
   function persist(next) {
@@ -29,51 +42,78 @@ export default function App({ initialStorage }) {
     return true
   }
 
-  // Просит завершить редактирование перед переходом к другому портфолио.
-  function canLeaveEditor() {
-    if (!dirty) return true
-    setMessage({ error: 'Сохраните изменения или нажмите «Отмена» в редакторе.' })
-    return false
-  }
-
   // Открывает черновик нового портфолио.
   function createPortfolio(values) {
     setDraft(makePortfolio(values))
+    setFieldError(null)
     setMessage({ status: 'Нажмите «Сохранить», чтобы записать новое портфолио.' })
   }
 
-  // Записывает новый выбор и открывает сохранённое портфолио.
-  function selectPortfolio(event) {
-    const id = event.target.value
-    if (id === data.activeId || !canLeaveEditor()) return
-    if (persist({ ...data, activeId: id })) {
-      setDraft(null)
-      setMessage(null)
-    }
-  }
-
-  // Обновляет одно поле черновика.
+  // Обновляет поле черновика и исключает основную роль из дополнительных.
   function changeField(name, value) {
-    setDraft((current) => ({ ...(current ?? baseline), [name]: value }))
+    setDraft((current) => {
+      const updated = { ...(current ?? baseline), [name]: value }
+      if (showsDotaFields(updated.discipline) && updated.additionalRoles?.includes(updated.role)) {
+        updated.additionalRoles = updated.additionalRoles.filter((role) => role !== updated.role)
+      }
+      return updated
+    })
+    if (fieldError?.field === name || (name === 'discipline' && fieldError?.field === 'dotabuff')) {
+      setFieldError(null)
+    }
   }
 
-  // Сохраняет черновик и показывает его в режиме просмотра.
-  function saveDraft() {
-    const portfolio = draft?.id ? draft : makePortfolio(draft ?? emptyDraft)
-    const exists = data.portfolios.some(({ id }) => id === portfolio.id)
-    const portfolios = exists
-      ? data.portfolios.map((item) => item.id === portfolio.id ? portfolio : item)
-      : [...data.portfolios, portfolio]
-
-    if (persist({ ...data, activeId: portfolio.id, portfolios })) {
-      setDraft(null)
-      setMessage({ status: 'Портфолио сохранено в этом браузере.' })
+  // Сохраняет черновик и выбор одной записью, затем выполняет переход.
+  function continueAction(action, shouldSave) {
+    let next = data
+    if (shouldSave) {
+      const values = draft ?? emptyDraft
+      const error = validateDraft(values)
+      if (error) {
+        setFieldError(error)
+        const field = document.getElementById(`portfolio-${error.field}`)
+        if (pendingAction) returnFocus.current = field
+        else field?.focus()
+        return false
+      }
+      next = withPortfolioDraft(data, values)
     }
+
+    if (action.type === 'switch' && next.activeId !== action.id) {
+      next = { ...next, activeId: action.id }
+    }
+    if (next !== data && !persist(next)) return false
+
+    returnFocus.current = null
+    setDraft(null)
+    setFieldError(null)
+    setMessage(shouldSave ? { status: 'Портфолио сохранено в этом браузере.' } : null)
+    if (action.type === 'new') setCreateOpen(true)
+    else requestAnimationFrame(() => document.getElementById('portfolio-title')?.focus())
+    return true
+  }
+
+  // Запрашивает решение о несохранённых изменениях перед переходом.
+  function requestAction(action, trigger) {
+    if (dirty) {
+      returnFocus.current = trigger
+      setPendingAction(action)
+    } else if (!continueAction(action, false)) {
+      requestAnimationFrame(() => trigger?.focus())
+    }
+  }
+
+  // Применяет выбранное действие и закрывает окно подтверждения.
+  function resolveAction(shouldSave) {
+    if (!pendingAction) return
+    continueAction(pendingAction, shouldSave)
+    setPendingAction(null)
   }
 
   // Закрывает редактор и возвращает последние сохранённые данные.
   function cancelEdit() {
     setDraft(null)
+    setFieldError(null)
     setMessage(null)
   }
 
@@ -81,7 +121,7 @@ export default function App({ initialStorage }) {
     <>
       <Header />
       <main className="mx-auto max-w-[960px] space-y-4 px-4 py-4 sm:px-6 sm:py-6">
-        <section aria-label="Выбор портфолио" className="grid items-end gap-4 sm:grid-cols-[minmax(0,1fr)_auto]">
+        <section aria-label="Выбор портфолио и роли" className="grid items-end gap-4 sm:grid-cols-2 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto_auto]">
           <div className="min-w-0 space-y-2">
             <Label htmlFor="portfolio-select">Игровое портфолио</Label>
             <select
@@ -89,7 +129,7 @@ export default function App({ initialStorage }) {
               className="min-h-11 w-full min-w-0 rounded-lg border border-input bg-background px-3 text-sm focus-visible:outline-2 focus-visible:outline-ring"
               value={data.activeId ?? ''}
               disabled={data.portfolios.length === 0}
-              onChange={selectPortfolio}
+              onChange={(event) => requestAction({ type: 'switch', id: event.target.value }, event.currentTarget)}
             >
               {data.portfolios.length === 0 && <option value="">Пока нет сохранённых портфолио</option>}
               {data.portfolios.map(({ id, nickname }) => (
@@ -97,8 +137,28 @@ export default function App({ initialStorage }) {
               ))}
             </select>
           </div>
-          <CreatePortfolioDialog onOpen={canLeaveEditor} onCreate={createPortfolio} />
+          <RoleSearch
+            portfolios={data.portfolios}
+            activeId={data.activeId}
+            onSelect={(id, trigger) => requestAction({ type: 'switch', id }, trigger)}
+          />
+          <CreatePortfolioDialog
+            open={createOpen}
+            onOpen={(trigger) => requestAction({ type: 'new' }, trigger)}
+            onClose={() => setCreateOpen(false)}
+            onCreate={createPortfolio}
+          />
         </section>
+        <UnsavedChangesDialog
+          open={pendingAction !== null}
+          onCancel={() => setPendingAction(null)}
+          onContinue={resolveAction}
+          onCloseAutoFocus={(event) => {
+            event.preventDefault()
+            returnFocus.current?.focus()
+            returnFocus.current = null
+          }}
+        />
         {(message?.error ?? storage.error) && (
           <p role="alert" className="text-sm text-destructive">{message?.error ?? storage.error}</p>
         )}
@@ -108,7 +168,8 @@ export default function App({ initialStorage }) {
             key={draft?.id ?? 'first-portfolio'}
             portfolio={draft ?? emptyDraft}
             onChange={changeField}
-            onSave={saveDraft}
+            error={fieldError}
+            onSave={() => continueAction({ type: 'view' }, true)}
             onCancel={active || draft ? cancelEdit : undefined}
           />
         ) : (

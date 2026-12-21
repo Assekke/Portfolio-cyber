@@ -3,26 +3,24 @@ import PortfolioField from './PortfolioField.jsx'
 import { Button } from './ui/button.jsx'
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from './ui/dialog.jsx'
 import { portfolioFields } from '../lib/portfolio.js'
+import { useBeforeUnload } from '../lib/useBeforeUnload.js'
 
 const fields = [portfolioFields[1], portfolioFields[0]]
 const emptyValues = { discipline: '', nickname: '' }
 const errors = { discipline: 'Введите название игры.', nickname: 'Введите никнейм.' }
 
 // Запрашивает игру и никнейм перед созданием черновика.
-export default function CreatePortfolioDialog({ onOpen, onCreate }) {
-  const [open, setOpen] = useState(false)
+export default function CreatePortfolioDialog({ open, onOpen, onClose, onCreate }) {
   const [values, setValues] = useState(emptyValues)
   const [submitted, setSubmitted] = useState(false)
   const created = useRef(false)
+  const trigger = useRef(null)
+  useBeforeUnload(open && (values.discipline !== '' || values.nickname !== ''))
 
-  // При открытии проверяет текущий редактор и очищает поля.
+  // Передаёт запрос на открытие или закрывает окно создания.
   function changeOpen(nextOpen) {
-    if (nextOpen) {
-      if (!onOpen()) return
-      setValues(emptyValues)
-      setSubmitted(false)
-    }
-    setOpen(nextOpen)
+    if (nextOpen) onOpen(trigger.current)
+    else onClose()
   }
 
   // Проверяет поля и открывает черновик.
@@ -36,18 +34,20 @@ export default function CreatePortfolioDialog({ onOpen, onCreate }) {
     }
     onCreate(values)
     created.current = true
-    setOpen(false)
+    onClose()
   }
 
   return (
     <Dialog open={open} onOpenChange={changeOpen}>
       <DialogTrigger asChild>
-        <Button type="button" className="min-h-11 px-4">Создать портфолио</Button>
+        <Button ref={trigger} type="button" className="min-h-11 px-4">Создать портфолио</Button>
       </DialogTrigger>
       <DialogContent
         showCloseButton={false}
         className="max-h-[calc(100dvh-2rem)] overflow-y-auto border border-border"
         onCloseAutoFocus={(event) => {
+          setValues(emptyValues)
+          setSubmitted(false)
           if (!created.current) return
           created.current = false
           const nickname = document.getElementById('portfolio-nickname')

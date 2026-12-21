@@ -1,21 +1,19 @@
-import { useState } from 'react'
+import { Fragment } from 'react'
+import DotaFields from './DotaFields.jsx'
+import DotaRoleSelect from './DotaRoleSelect.jsx'
 import PortfolioField from './PortfolioField.jsx'
 import { Button } from './ui/button.jsx'
 import { Card, CardContent, CardHeader } from './ui/card.jsx'
+import { showsDotaFields } from '../lib/dota.js'
 import { portfolioFields } from '../lib/portfolio.js'
 
 // Показывает редактор основных полей портфолио.
-export default function PortfolioForm({ portfolio, onChange, onSave, onCancel }) {
-  const [submitted, setSubmitted] = useState(false)
+export default function PortfolioForm({ portfolio, onChange, onSave, onCancel, error }) {
+  const useDotaFields = showsDotaFields(portfolio.discipline)
 
-  // Проверяет обязательный никнейм и передаёт черновик на сохранение.
+  // Передаёт черновик на проверку и сохранение.
   function handleSubmit(event) {
     event.preventDefault()
-    setSubmitted(true)
-    if (!portfolio.nickname.trim()) {
-      event.currentTarget.elements.namedItem('nickname').focus()
-      return
-    }
     onSave()
   }
 
@@ -28,7 +26,22 @@ export default function PortfolioForm({ portfolio, onChange, onSave, onCancel })
         <CardContent>
           <form className="space-y-4" onSubmit={handleSubmit} noValidate>
             <div className="grid gap-4 sm:grid-cols-2">
-              {portfolioFields.map((field) => (
+              {portfolioFields.map((field) => field.name === 'role' && useDotaFields ? (
+                <Fragment key={field.name}>
+                  <DotaRoleSelect
+                    id="portfolio-role"
+                    label={field.label}
+                    emptyLabel="Не указана"
+                    value={portfolio.role}
+                    onChange={(value) => onChange('role', value)}
+                  />
+                  <DotaFields
+                    portfolio={portfolio}
+                    onChange={onChange}
+                    error={error?.field === 'dotabuff' ? error.text : undefined}
+                  />
+                </Fragment>
+              ) : (
                 <PortfolioField
                   key={field.name}
                   id={`portfolio-${field.name}`}
@@ -36,17 +49,14 @@ export default function PortfolioForm({ portfolio, onChange, onSave, onCancel })
                   value={portfolio[field.name]}
                   onChange={onChange}
                   required={field.name === 'nickname'}
-                  error={field.name === 'nickname' && submitted && !portfolio.nickname.trim() ? 'Введите никнейм.' : undefined}
+                  error={error?.field === field.name ? error.text : undefined}
                 />
               ))}
             </div>
             <div className="flex flex-wrap gap-2">
               <Button type="submit" className="min-h-11 px-4">Сохранить</Button>
               {onCancel && (
-                <Button type="button" variant="outline" className="min-h-11 px-4" onClick={() => {
-                  setSubmitted(false)
-                  onCancel()
-                }}>Отмена</Button>
+                <Button type="button" variant="outline" className="min-h-11 px-4" onClick={onCancel}>Отмена</Button>
               )}
             </div>
           </form>

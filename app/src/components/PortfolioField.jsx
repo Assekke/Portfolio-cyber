@@ -2,7 +2,7 @@ import { Input } from './ui/input.jsx'
 import { Label } from './ui/label.jsx'
 
 // Показывает подписанное поле и связывает его с сообщением об ошибке.
-export default function PortfolioField({ id, field, value, onChange, required = false, error }) {
+export default function PortfolioField({ id, field, value, onChange, type = 'text', required = false, error }) {
   const { name, label, multiline } = field
   const errorId = `${id}-error`
   const props = {
@@ -27,6 +27,7 @@ export default function PortfolioField({ id, field, value, onChange, required = 
       ) : (
         <Input
           {...props}
+          type={type}
           autoComplete={name === 'nickname' ? 'nickname' : undefined}
           className="min-h-11 bg-background px-3"
         />

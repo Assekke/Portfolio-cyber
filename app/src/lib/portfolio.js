@@ -1,3 +1,5 @@
+import { dotaRoles, showsDotaFields, validDotabuff } from './dota.js'
+
 export const portfolioFields = [
   { name: 'nickname', label: 'Никнейм' },
   { name: 'discipline', label: 'Игровая дисциплина' },
@@ -12,7 +14,6 @@ export const emptyDraft = Object.fromEntries(portfolioFields.map(({ name }) => [
 const storageKey = 'esports-player-portfolios-v2'
 const legacyKey = 'esports-player-portfolio-v1'
 const readError = 'Не удалось прочитать портфолио. Прежние данные защищены от перезаписи.'
-const dotaRoles = ['Кэрри', 'Мидер', 'Оффлейнер', 'Саппорт', 'Полная поддержка']
 
 // Создаёт черновик в формате корневой страницы.
 export function makePortfolio(values = {}, id = crypto.randomUUID()) {
@@ -67,20 +68,6 @@ function validAchievement(card) {
     typeof card.place === 'string' && card.place.trim() && dateValue(card.date) !== null
 }
 
-// Проверяет сохранённую ссылку по правилам старой страницы.
-function validDotabuff(value) {
-  if (value === '') return true
-  if (typeof value !== 'string') return false
-
-  try {
-    const url = new URL(value)
-    return url.protocol === 'https:' && ['dotabuff.com', 'www.dotabuff.com', 'ru.dotabuff.com'].includes(url.hostname) &&
-      !url.username && !url.password && !url.port
-  } catch {
-    return false
-  }
-}
-
 // Проверяет основные и необязательные поля сохранённого портфолио.
 function validPortfolio(portfolio) {
   if (!portfolio || !portfolioFields.every(({ name }) => typeof portfolio[name] === 'string') ||
@@ -95,10 +82,39 @@ function validPortfolio(portfolio) {
     (accentColor === undefined || (typeof accentColor === 'string' && /^#[a-f\d]{6}$/i.test(accentColor))) &&
     (theme === undefined || theme === 'dark' || theme === 'light') &&
     (additionalRoles === undefined || (Array.isArray(additionalRoles) &&
-      additionalRoles.every((role) => dotaRoles.includes(role)) && new Set(additionalRoles).size === additionalRoles.length)) &&
+      additionalRoles.every((role) => dotaRoles.some(({ name }) => name === role)) &&
+      new Set(additionalRoles).size === additionalRoles.length)) &&
     (dotabuff === undefined || validDotabuff(dotabuff)) &&
     (teams === undefined || validRecords(teams, validTeam)) &&
     (achievementCards === undefined || validRecords(achievementCards, validAchievement))
+}
+
+// Проверяет поля, видимые в редакторе, перед любым сохранением.
+export function validateDraft(draft) {
+  if (!draft.nickname.trim()) return { field: 'nickname', text: 'Введите никнейм.' }
+  if (showsDotaFields(draft.discipline) && !validDotabuff((draft.dotabuff ?? '').trim())) {
+    return { field: 'dotabuff', text: 'Введите ссылку HTTPS на сайт dotabuff.com.' }
+  }
+  return null
+}
+
+// Создаёт состояние с сохранённым черновиком, сохраняя остальные портфолио.
+export function withPortfolioDraft(data, draft) {
+  const dotabuff = (draft.dotabuff ?? '').trim()
+  const previous = data.portfolios.find(({ id }) => id === draft.id)
+  const portfolio = {
+    ...draft,
+    id: draft.id ?? crypto.randomUUID(),
+    dotabuff: validDotabuff(dotabuff) ? dotabuff : (previous?.dotabuff ?? ''),
+  }
+  if (showsDotaFields(portfolio.discipline) && portfolio.additionalRoles?.includes(portfolio.role)) {
+    portfolio.additionalRoles = portfolio.additionalRoles.filter((role) => role !== portfolio.role)
+  }
+  const portfolios = previous
+    ? data.portfolios.map((item) => item.id === portfolio.id ? portfolio : item)
+    : [...data.portfolios, makePortfolio(portfolio, portfolio.id)]
+
+  return { ...data, activeId: portfolio.id, portfolios }
 }
 
 // Читает портфолио и запоминает исходную запись для безопасного сохранения.

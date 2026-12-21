@@ -1,16 +1,19 @@
 import { Badge } from './ui/badge.jsx'
 import { Button } from './ui/button.jsx'
 import { Card } from './ui/card.jsx'
+import { isDota } from '../lib/dota.js'
 import { portfolioFields } from '../lib/portfolio.js'
 
 // Показывает сохранённое портфолио и открывает его редактор.
 export default function PortfolioCard({ portfolio, onEdit }) {
+  const additionalRoles = portfolio.additionalRoles ?? []
+
   return (
     <section aria-labelledby="portfolio-title" className="space-y-4 [overflow-wrap:anywhere]">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="min-w-0">
           <p className="text-xs font-bold tracking-widest text-primary">ПОРТФОЛИО КИБЕРСПОРТСМЕНА</p>
-          <h1 id="portfolio-title" className="mt-2 whitespace-pre-wrap text-headline font-bold leading-tight">{portfolio.nickname}</h1>
+          <h1 id="portfolio-title" tabIndex={-1} className="mt-2 whitespace-pre-wrap text-headline font-bold leading-tight">{portfolio.nickname}</h1>
         </div>
         <Button type="button" className="min-h-11 px-4" onClick={onEdit}>Редактировать</Button>
       </div>
@@ -27,6 +30,33 @@ export default function PortfolioCard({ portfolio, onEdit }) {
             </dd>
           </Card>
         ))}
+        {isDota(portfolio.discipline) && (
+          <>
+            <Card className="min-w-0 gap-2 px-4 py-4">
+              <dt className="text-sm text-muted-foreground">Дополнительные роли</dt>
+              <dd className="flex flex-wrap gap-2">
+                {additionalRoles.length > 0 ? additionalRoles.map((role) => (
+                  <Badge key={role} variant="outline" className="h-auto max-w-full whitespace-pre-wrap px-2 py-1 text-sm">{role}</Badge>
+                )) : 'Не указаны'}
+              </dd>
+            </Card>
+            <Card className="min-w-0 gap-2 px-4 py-4">
+              <dt className="text-sm text-muted-foreground">Dotabuff</dt>
+              <dd>
+                {portfolio.dotabuff ? (
+                  <a
+                    href={portfolio.dotabuff}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-11 items-center text-primary underline underline-offset-4 [overflow-wrap:anywhere]"
+                  >
+                    {portfolio.dotabuff}
+                  </a>
+                ) : 'Не указано'}
+              </dd>
+            </Card>
+          </>
+        )}
       </dl>
     </section>
   )
