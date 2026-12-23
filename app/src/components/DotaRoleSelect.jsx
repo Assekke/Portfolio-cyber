@@ -2,11 +2,11 @@ import { dotaRoles } from '../lib/dota.js'
 import { Label } from './ui/label.jsx'
 
 // Показывает пять позиций Dota 2 и сохранённую нестандартную роль, если она есть.
-export default function DotaRoleSelect({ id, label, emptyLabel, value, onChange }) {
+export default function DotaRoleSelect({ id, label, emptyLabel, value, onChange, className = '' }) {
   const customRole = value && !dotaRoles.some(({ name }) => name === value)
 
   return (
-    <div className="min-w-0 space-y-2">
+    <div className={`min-w-0 space-y-2 ${className}`}>
       <Label htmlFor={id}>{label}</Label>
       <select
         id={id}

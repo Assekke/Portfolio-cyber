@@ -1,12 +1,17 @@
-import { useRef, useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
+import BrandLogo from './components/BrandLogo.jsx'
 import CreatePortfolioDialog from './components/CreatePortfolioDialog.jsx'
+import DailyTip from './components/DailyTip.jsx'
+import FeedbackForm from './components/FeedbackForm.jsx'
 import Header from './components/Header.jsx'
 import PortfolioCard from './components/PortfolioCard.jsx'
 import PortfolioForm from './components/PortfolioForm.jsx'
 import RoleSearch from './components/RoleSearch.jsx'
 import UnsavedChangesDialog from './components/UnsavedChangesDialog.jsx'
 import { Label } from './components/ui/label.jsx'
+import { applyAppearance, loadTheme, portfolioAccent, saveTheme } from './lib/appearance.js'
 import { showsDotaFields } from './lib/dota.js'
+import { currentGreeting, dailyTips, randomTipIndex } from './lib/greeting.js'
 import { emptyDraft, hasDraftChanges, makePortfolio, savePortfolios, validateDraft, withPortfolioDraft } from './lib/portfolio.js'
 import { useBeforeUnload } from './lib/useBeforeUnload.js'
 
@@ -21,13 +26,28 @@ export default function App({ initialStorage }) {
   const [createOpen, setCreateOpen] = useState(false)
   const [pendingAction, setPendingAction] = useState(null)
   const [avatarBusy, setAvatarBusy] = useState(false)
+  const [theme, setTheme] = useState(loadTheme)
+  const [greeting] = useState(currentGreeting)
+  const [tipIndex, setTipIndex] = useState(randomTipIndex)
+  const [tipExpanded, setTipExpanded] = useState(true)
   const returnFocus = useRef(null)
   const { data } = storage
   const active = data.portfolios.find(({ id }) => id === data.activeId)
   const editing = draft !== null || !active
   const baseline = active ?? emptyDraft
   const dirty = hasDraftChanges(draft, baseline)
+  const accent = portfolioAccent(draft ?? baseline)
+  const themeName = theme.name
   useBeforeUnload(dirty || avatarBusy)
+
+  useLayoutEffect(() => {
+    applyAppearance(themeName, accent)
+  }, [themeName, accent])
+
+  // Меняет тему на странице и запоминает выбор для следующего открытия.
+  function changeTheme(name) {
+    setTheme({ name, error: saveTheme(name) })
+  }
 
   // Записывает новое состояние и оставляет форму открытой при ошибке.
   function persist(next) {
@@ -136,10 +156,11 @@ export default function App({ initialStorage }) {
 
   return (
     <>
-      <Header />
+      <Header theme={themeName} onThemeChange={changeTheme} />
       <main className="mx-auto max-w-[960px] space-y-4 px-4 py-4 sm:px-6 sm:py-6">
-        <section aria-label="Выбор портфолио и роли" className="grid items-end gap-4 sm:grid-cols-2 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto_auto]">
-          <div className="min-w-0 space-y-2">
+        <section aria-label="Выбор портфолио и роли" className="grid grid-cols-[minmax(0,1fr)_auto] items-end gap-4 sm:grid-cols-2 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto_auto]">
+          <BrandLogo className="h-auto w-full max-w-36 self-center sm:hidden" />
+          <div className="order-1 col-span-2 min-w-0 space-y-2 sm:order-none sm:col-span-1">
             <Label htmlFor="portfolio-select">Игровое портфолио</Label>
             <select
               id="portfolio-select"
@@ -176,6 +197,7 @@ export default function App({ initialStorage }) {
             returnFocus.current = null
           }}
         />
+        {theme.error && <p role="alert" className="text-sm text-destructive">{theme.error}</p>}
         {(message?.error ?? storage.error) && (
           <p role="alert" className="text-sm text-destructive">{message?.error ?? storage.error}</p>
         )}
@@ -192,11 +214,23 @@ export default function App({ initialStorage }) {
             onCancel={active || draft ? cancelEdit : undefined}
           />
         ) : (
-          <PortfolioCard portfolio={active} onEdit={() => {
-            setDraft(active)
-            setMessage(null)
-          }} />
+          <PortfolioCard
+            portfolio={active}
+            greeting={greeting}
+            onEdit={() => {
+              setDraft(active)
+              setMessage(null)
+            }}
+          >
+            <DailyTip
+              text={dailyTips[tipIndex]}
+              expanded={tipExpanded}
+              onToggle={() => setTipExpanded((expanded) => !expanded)}
+              onNext={() => setTipIndex((index) => (index + 1) % dailyTips.length)}
+            />
+          </PortfolioCard>
         )}
+        <FeedbackForm />
       </main>
       <footer className="mx-auto max-w-[960px] px-4 py-4 text-xs text-muted-foreground sm:px-6">
         Ваша следующая глава начинается здесь.

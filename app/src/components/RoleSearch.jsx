@@ -21,10 +21,17 @@ export default function RoleSearch({ portfolios, activeId, onSelect }) {
 
   return (
     <>
-      <DotaRoleSelect id="role-filter" label="Позиция Dota 2" emptyLabel="Все роли" value={role} onChange={setRole} />
+      <DotaRoleSelect
+        id="role-filter"
+        label="Позиция Dota 2"
+        emptyLabel="Все роли"
+        value={role}
+        onChange={setRole}
+        className="order-1 col-span-2 sm:order-none sm:col-span-1"
+      />
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogTrigger asChild>
-          <Button ref={trigger} type="button" variant="outline" className="min-h-11 px-4 sm:px-3" aria-live="polite">
+          <Button ref={trigger} type="button" variant="outline" className="order-1 col-span-2 min-h-11 px-4 sm:order-none sm:col-span-1 sm:px-3" aria-live="polite">
             Показать игроков ({matches.length})
           </Button>
         </DialogTrigger>

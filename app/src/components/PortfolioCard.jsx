@@ -8,7 +8,7 @@ import { portfolioFields } from '../lib/portfolio.js'
 import { recordGroups } from '../lib/records.js'
 
 // Показывает сохранённое портфолио и открывает его редактор.
-export default function PortfolioCard({ portfolio, onEdit }) {
+export default function PortfolioCard({ portfolio, greeting, onEdit, children }) {
   const additionalRoles = portfolio.additionalRoles ?? []
 
   return (
@@ -17,12 +17,14 @@ export default function PortfolioCard({ portfolio, onEdit }) {
         <div className="flex min-w-0 items-center gap-4">
           <AvatarImage source={portfolio.avatar} alt="Аватар игрока" />
           <div className="min-w-0">
-            <p className="text-xs font-bold tracking-widest text-primary">ПОРТФОЛИО КИБЕРСПОРТСМЕНА</p>
+            <p className="text-xs font-bold tracking-widest text-accent-ink">ПОРТФОЛИО КИБЕРСПОРТСМЕНА</p>
             <h1 id="portfolio-title" tabIndex={-1} className="mt-2 whitespace-pre-wrap text-headline font-bold leading-tight">{portfolio.nickname}</h1>
+            {greeting && <p className="mt-2 print:hidden">{greeting}</p>}
           </div>
         </div>
         <Button type="button" className="min-h-11 px-4" onClick={onEdit}>Редактировать</Button>
       </div>
+      {children}
       <dl className="grid gap-4 sm:grid-cols-2">
         {portfolioFields.slice(1).map(({ name, label }) => (
           <Card key={name} className="min-w-0 gap-2 px-4 py-4">
@@ -54,7 +56,7 @@ export default function PortfolioCard({ portfolio, onEdit }) {
                     href={portfolio.dotabuff}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-11 items-center text-primary underline underline-offset-4 [overflow-wrap:anywhere]"
+                    className="inline-flex min-h-11 items-center text-accent-ink underline underline-offset-4 [overflow-wrap:anywhere]"
                   >
                     {portfolio.dotabuff}
                   </a>
