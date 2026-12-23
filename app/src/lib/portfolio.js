@@ -1,4 +1,6 @@
 import { dotaRoles, showsDotaFields, validDotabuff } from './dota.js'
+import { validStoredAvatar } from './avatar.js'
+import { recordGroups, validateTeam, validateAchievement } from './records.js'
 
 export const portfolioFields = [
   { name: 'nickname', label: 'Никнейм' },
@@ -31,17 +33,6 @@ export function makePortfolio(values = {}, id = crypto.randomUUID()) {
   }
 }
 
-// Проверяет дату из сохранённой записи и возвращает число для сравнения.
-function dateValue(value) {
-  const parts = typeof value === 'string' && /^(\d{2})\.(\d{2})\.(\d{4})$/.exec(value)
-  if (!parts) return null
-  const [day, month, year] = parts.slice(1).map(Number)
-  const leap = year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0)
-  const days = [31, leap ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
-  if (year < 1 || day < 1 || !(day <= days[month - 1])) return null
-  return year * 10000 + month * 100 + day
-}
-
 // Проверяет записи, принимая только уникальные непустые идентификаторы.
 function validRecords(records, validRecord) {
   if (!Array.isArray(records)) return false
@@ -56,16 +47,7 @@ function validRecords(records, validRecord) {
 
 // Проверяет поля сохранённой команды.
 function validTeam(team) {
-  const start = dateValue(team.startDate)
-  const end = dateValue(team.endDate)
-  return typeof team.name === 'string' && team.name.trim() && typeof team.role === 'string' &&
-    start !== null && (team.endDate === '' || (end !== null && end >= start))
-}
-
-// Проверяет поля сохранённой карточки достижения.
-function validAchievement(card) {
-  return typeof card.title === 'string' && card.title.trim() &&
-    typeof card.place === 'string' && card.place.trim() && dateValue(card.date) !== null
+  return typeof team.role === 'string' && validateTeam(team) === null
 }
 
 // Проверяет основные и необязательные поля сохранённого портфолио.
@@ -74,11 +56,7 @@ function validPortfolio(portfolio) {
       !portfolio.nickname.trim()) return false
 
   const { avatar, accentColor, theme, additionalRoles, dotabuff, teams, achievementCards } = portfolio
-  const maxAvatarLength = Math.ceil(2 * 1024 * 1024 / 3) * 4 + 32
-
-  return (avatar === undefined || avatar === '' ||
-    (typeof avatar === 'string' && avatar.length <= maxAvatarLength &&
-      /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(avatar))) &&
+  return (avatar === undefined || validStoredAvatar(avatar)) &&
     (accentColor === undefined || (typeof accentColor === 'string' && /^#[a-f\d]{6}$/i.test(accentColor))) &&
     (theme === undefined || theme === 'dark' || theme === 'light') &&
     (additionalRoles === undefined || (Array.isArray(additionalRoles) &&
@@ -86,7 +64,21 @@ function validPortfolio(portfolio) {
       new Set(additionalRoles).size === additionalRoles.length)) &&
     (dotabuff === undefined || validDotabuff(dotabuff)) &&
     (teams === undefined || validRecords(teams, validTeam)) &&
-    (achievementCards === undefined || validRecords(achievementCards, validAchievement))
+    (achievementCards === undefined || validRecords(achievementCards, (card) => validateAchievement(card) === null))
+}
+
+// Сравнивает черновик с последней сохранённой версией портфолио.
+export function hasDraftChanges(draft, baseline) {
+  if (!draft) return false
+  return draft.id !== baseline.id ||
+    portfolioFields.some(({ name }) => draft[name] !== baseline[name]) ||
+    (draft.dotabuff ?? '') !== (baseline.dotabuff ?? '') ||
+    (draft.avatar ?? '') !== (baseline.avatar ?? '') ||
+    dotaRoles.some(({ name }) =>
+      (draft.additionalRoles ?? []).includes(name) !== (baseline.additionalRoles ?? []).includes(name)
+    ) ||
+    recordGroups.some(({ name }) => draft[name] !== baseline[name] &&
+      JSON.stringify(draft[name] ?? []) !== JSON.stringify(baseline[name] ?? []))
 }
 
 // Проверяет поля, видимые в редакторе, перед любым сохранением.

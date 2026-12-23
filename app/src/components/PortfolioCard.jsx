@@ -1,8 +1,11 @@
+import AvatarImage from './AvatarImage.jsx'
+import PortfolioRecords from './PortfolioRecords.jsx'
 import { Badge } from './ui/badge.jsx'
 import { Button } from './ui/button.jsx'
 import { Card } from './ui/card.jsx'
 import { isDota } from '../lib/dota.js'
 import { portfolioFields } from '../lib/portfolio.js'
+import { recordGroups } from '../lib/records.js'
 
 // Показывает сохранённое портфолио и открывает его редактор.
 export default function PortfolioCard({ portfolio, onEdit }) {
@@ -11,9 +14,12 @@ export default function PortfolioCard({ portfolio, onEdit }) {
   return (
     <section aria-labelledby="portfolio-title" className="space-y-4 [overflow-wrap:anywhere]">
       <div className="flex flex-wrap items-end justify-between gap-4">
-        <div className="min-w-0">
-          <p className="text-xs font-bold tracking-widest text-primary">ПОРТФОЛИО КИБЕРСПОРТСМЕНА</p>
-          <h1 id="portfolio-title" tabIndex={-1} className="mt-2 whitespace-pre-wrap text-headline font-bold leading-tight">{portfolio.nickname}</h1>
+        <div className="flex min-w-0 items-center gap-4">
+          <AvatarImage source={portfolio.avatar} alt="Аватар игрока" />
+          <div className="min-w-0">
+            <p className="text-xs font-bold tracking-widest text-primary">ПОРТФОЛИО КИБЕРСПОРТСМЕНА</p>
+            <h1 id="portfolio-title" tabIndex={-1} className="mt-2 whitespace-pre-wrap text-headline font-bold leading-tight">{portfolio.nickname}</h1>
+          </div>
         </div>
         <Button type="button" className="min-h-11 px-4" onClick={onEdit}>Редактировать</Button>
       </div>
@@ -58,6 +64,9 @@ export default function PortfolioCard({ portfolio, onEdit }) {
           </>
         )}
       </dl>
+      {recordGroups.map((group) => (
+        <PortfolioRecords key={group.name} group={group} records={portfolio[group.name] ?? []} />
+      ))}
     </section>
   )
 }

@@ -6,9 +6,11 @@ import PortfolioForm from './components/PortfolioForm.jsx'
 import RoleSearch from './components/RoleSearch.jsx'
 import UnsavedChangesDialog from './components/UnsavedChangesDialog.jsx'
 import { Label } from './components/ui/label.jsx'
-import { dotaRoles, showsDotaFields } from './lib/dota.js'
-import { emptyDraft, makePortfolio, portfolioFields, savePortfolios, validateDraft, withPortfolioDraft } from './lib/portfolio.js'
+import { showsDotaFields } from './lib/dota.js'
+import { emptyDraft, hasDraftChanges, makePortfolio, savePortfolios, validateDraft, withPortfolioDraft } from './lib/portfolio.js'
 import { useBeforeUnload } from './lib/useBeforeUnload.js'
+
+const avatarWaitMessage = 'Дождитесь проверки аватара или нажмите «Удалить аватар».'
 
 // Показывает редактор или активное портфолио и управляет сохранением.
 export default function App({ initialStorage }) {
@@ -18,18 +20,14 @@ export default function App({ initialStorage }) {
   const [fieldError, setFieldError] = useState(null)
   const [createOpen, setCreateOpen] = useState(false)
   const [pendingAction, setPendingAction] = useState(null)
+  const [avatarBusy, setAvatarBusy] = useState(false)
   const returnFocus = useRef(null)
   const { data } = storage
   const active = data.portfolios.find(({ id }) => id === data.activeId)
   const editing = draft !== null || !active
   const baseline = active ?? emptyDraft
-  const dirty = draft !== null && (draft.id !== baseline.id ||
-    portfolioFields.some(({ name }) => draft[name] !== baseline[name]) ||
-    (draft.dotabuff ?? '') !== (baseline.dotabuff ?? '') ||
-    dotaRoles.some(({ name }) =>
-      (draft.additionalRoles ?? []).includes(name) !== (baseline.additionalRoles ?? []).includes(name)
-    ))
-  useBeforeUnload(dirty)
+  const dirty = hasDraftChanges(draft, baseline)
+  useBeforeUnload(dirty || avatarBusy)
 
   // Записывает новое состояние и оставляет форму открытой при ошибке.
   function persist(next) {
@@ -63,8 +61,22 @@ export default function App({ initialStorage }) {
     }
   }
 
+  // Снимает предупреждение о загрузке после обработки файла.
+  function changeAvatarBusy(busy) {
+    setAvatarBusy(busy)
+    if (!busy) setMessage((current) => current?.error === avatarWaitMessage ? null : current)
+  }
+
+  // Останавливает сохранение или переход, пока проверяется изображение.
+  function waitForAvatar() {
+    if (!avatarBusy) return false
+    setMessage({ error: avatarWaitMessage })
+    return true
+  }
+
   // Сохраняет черновик и выбор одной записью, затем выполняет переход.
   function continueAction(action, shouldSave) {
+    if (waitForAvatar()) return false
     let next = data
     if (shouldSave) {
       const values = draft ?? emptyDraft
@@ -95,6 +107,10 @@ export default function App({ initialStorage }) {
 
   // Запрашивает решение о несохранённых изменениях перед переходом.
   function requestAction(action, trigger) {
+    if (waitForAvatar()) {
+      requestAnimationFrame(() => trigger?.focus())
+      return
+    }
     if (dirty) {
       returnFocus.current = trigger
       setPendingAction(action)
@@ -112,6 +128,7 @@ export default function App({ initialStorage }) {
 
   // Закрывает редактор и возвращает последние сохранённые данные.
   function cancelEdit() {
+    if (waitForAvatar()) return
     setDraft(null)
     setFieldError(null)
     setMessage(null)
@@ -168,6 +185,8 @@ export default function App({ initialStorage }) {
             key={draft?.id ?? 'first-portfolio'}
             portfolio={draft ?? emptyDraft}
             onChange={changeField}
+            avatarBusy={avatarBusy}
+            onAvatarBusyChange={changeAvatarBusy}
             error={fieldError}
             onSave={() => continueAction({ type: 'view' }, true)}
             onCancel={active || draft ? cancelEdit : undefined}
