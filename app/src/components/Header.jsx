@@ -5,7 +5,7 @@ import { Button } from './ui/button.jsx'
 export default function Header({ theme, onThemeChange }) {
   const light = theme === 'light'
   return (
-    <header className="border-b border-border">
+    <header className="border-b border-border print:hidden">
       <div className="mx-auto flex max-w-[960px] flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3 text-xs sm:px-6">
         <div className="flex items-center gap-2">
           <span aria-hidden="true" className="text-2xl font-bold leading-none text-accent-ink">/</span>

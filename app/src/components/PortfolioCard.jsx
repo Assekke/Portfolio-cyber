@@ -8,21 +8,22 @@ import { portfolioFields } from '../lib/portfolio.js'
 import { recordGroups } from '../lib/records.js'
 
 // Показывает сохранённое портфолио и открывает его редактор.
-export default function PortfolioCard({ portfolio, greeting, onEdit, children }) {
+export default function PortfolioCard({ portfolio, greeting, onEdit, editing = false, children }) {
   const additionalRoles = portfolio.additionalRoles ?? []
+  const Title = editing ? 'p' : 'h1'
 
   return (
     <section aria-labelledby="portfolio-title" className="space-y-4 [overflow-wrap:anywhere]">
-      <div className="flex flex-wrap items-end justify-between gap-4">
+      <div className="flex flex-wrap items-end justify-between gap-4" data-print-summary>
         <div className="flex min-w-0 items-center gap-4">
           <AvatarImage source={portfolio.avatar} alt="Аватар игрока" />
           <div className="min-w-0">
             <p className="text-xs font-bold tracking-widest text-accent-ink">ПОРТФОЛИО КИБЕРСПОРТСМЕНА</p>
-            <h1 id="portfolio-title" tabIndex={-1} className="mt-2 whitespace-pre-wrap text-headline font-bold leading-tight">{portfolio.nickname}</h1>
+            <Title id="portfolio-title" tabIndex={-1} className="mt-2 whitespace-pre-wrap text-headline font-bold leading-tight">{portfolio.nickname}</Title>
             {greeting && <p className="mt-2 print:hidden">{greeting}</p>}
           </div>
         </div>
-        <Button type="button" className="min-h-11 px-4" onClick={onEdit}>Редактировать</Button>
+        <Button type="button" className="min-h-11 px-4 print:hidden" onClick={onEdit}>Редактировать</Button>
       </div>
       {children}
       <dl className="grid gap-4 sm:grid-cols-2">

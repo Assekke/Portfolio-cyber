@@ -122,3 +122,82 @@
     @apply font-sans;
   }
 }
+
+@page {
+  size: A4;
+  margin: 15mm;
+}
+
+@media print {
+  :root, :root[data-theme] {
+    color-scheme: light;
+    --background: #ffffff;
+    --foreground: #182126;
+    --card: #ffffff;
+    --muted-foreground: #4c5e68;
+    --border: #a8b4bc;
+    print-color-adjust: exact;
+  }
+
+  body {
+    min-height: 0;
+    overflow: visible !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 11pt;
+  }
+
+  [data-slot="dialog-content"], [data-slot="dialog-overlay"] {
+    display: none !important;
+  }
+
+  #print-sheet {
+    --accent-ink: var(--print-accent, #182126);
+  }
+
+  #print-sheet [data-print-summary] {
+    display: block;
+    break-inside: avoid-page;
+    border-bottom: 2pt solid var(--accent-ink);
+    padding-bottom: 4mm;
+  }
+
+  #print-sheet #portfolio-title {
+    font-size: 28pt;
+  }
+
+  #print-sheet :is(h2, h3, dt) {
+    break-after: avoid-page;
+  }
+
+  #print-sheet :is(dl, ul) {
+    display: block;
+  }
+
+  #print-sheet :is(dl, ul) [data-slot="card"] {
+    display: block;
+    overflow: visible;
+    border: 1px solid var(--border);
+    padding: 3mm;
+    box-shadow: none;
+    font-size: inherit;
+  }
+
+  #print-sheet dl > div + div, #print-sheet li + li {
+    margin-top: 3mm;
+  }
+
+  #print-sheet li {
+    break-inside: avoid-page;
+  }
+
+  #print-sheet :is(dd, li p) {
+    margin-top: 1mm;
+    orphans: 3;
+    widows: 3;
+  }
+
+  #print-sheet a {
+    display: inline;
+  }
+}

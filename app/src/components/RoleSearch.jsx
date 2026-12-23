@@ -9,14 +9,13 @@ export default function RoleSearch({ portfolios, activeId, onSelect }) {
   const [role, setRole] = useState('')
   const [open, setOpen] = useState(false)
   const trigger = useRef(null)
-  const selecting = useRef(false)
+  const selectedId = useRef(null)
   const matches = findDotaPlayers(portfolios, role)
 
-  // Закрывает список и передаёт выбор редактору.
+  // Запоминает выбор до закрытия списка.
   function selectPlayer(id) {
-    selecting.current = true
+    selectedId.current = id
     setOpen(false)
-    onSelect(id, trigger.current)
   }
 
   return (
@@ -39,9 +38,11 @@ export default function RoleSearch({ portfolios, activeId, onSelect }) {
           showCloseButton={false}
           className="max-h-[calc(100dvh-2rem)] grid-rows-[auto_auto_minmax(0,1fr)_auto] border border-border sm:max-w-md"
           onCloseAutoFocus={(event) => {
-            if (selecting.current) {
+            const id = selectedId.current
+            if (id !== null) {
               event.preventDefault()
-              selecting.current = false
+              selectedId.current = null
+              onSelect(id, trigger.current)
             }
           }}
         >
